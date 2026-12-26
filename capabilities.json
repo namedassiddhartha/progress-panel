@@ -1,0 +1,49 @@
+{
+ "assets": {},
+ "comments": {},
+ "db": {
+  "rules": [
+   {
+    "path": "projects",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "items",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "bodies",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "feedback",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "versions",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "seen",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "images",
+    "read": "view",
+    "write": "admin"
+   },
+   {
+    "path": "rules",
+    "read": "view",
+    "write": "admin"
+   }
+  ]
+ },
+ "desktop": {}
+}

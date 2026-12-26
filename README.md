@@ -1,0 +1,85 @@
+# Progress Panel
+
+One page for the progress of all your Claude projects: what needs your decision, what needs your review, what you have to do yourself, what is moving and what has stalled. Open an item to read the full text, say what to change, and your comment goes back to the project it belongs to.
+
+[中文说明](README.zh-CN.md)
+
+![Overview](docs/overview.png)
+
+## What it does
+
+- **Shows what is waiting for you.** Decisions, reviews and things to do are kept apart, and you can answer many of them with one click.
+- **Read and revise in the panel.** Full text on the left, a chat with that project’s Claude on the right. Say “shorten the second paragraph”, and the change is highlighted when it’s done. You can go back to any earlier version.
+- **Look at images and pick covers.** See them side by side, and click a spot to say what should change there.
+- **Nothing gets lost when work stops.** Items without updates move to Paused. Dropped items keep a record, and you can bring them back.
+- **Every item links back to its own chat.**
+- Works in dark mode and narrow windows, and can be installed as a desktop app.
+- **In your language.** The panel is in English. If you use another language, Claude translates it while installing.
+
+![Reading and chatting](docs/reader.png)
+
+14-second demo: [English](docs/demo-en.mp4), [中文](docs/demo-zh.mp4). The demo uses sample data and Claude’s reply is simulated. In real use you wait until Claude has finished, and how long that takes depends on the work.
+
+To look around first, download [`demo.html`](demo.html) and open it in your browser. It contains only sample data.
+
+## What you need
+
+- **Projects in Claude Code.** They are in public beta on Pro, Max, Ultra, Team and Enterprise plans, and are still being rolled out ([current details](https://code.claude.com/docs/en/claude-projects)). The classic projects in claude.ai chat are a different thing and won’t work here.
+- Claude must be able to create artifacts that store data. If you aren’t sure, paste the prompt and Claude will tell you what is missing.
+- No server, no API key, no coding.
+- It uses some of your Claude usage: once for installing, then each time a project updates its progress or handles a comment. More projects use more.
+
+## Install
+
+1. Create a project in Claude Code: open [claude.ai/code](https://claude.ai/code) or the Code tab of the desktop app, select **Projects** in the sidebar (it may be under **More**), then **New project**. Call it “Apps”, for example.
+2. Open [`PROMPT.md`](PROMPT.md), pick the short or the full prompt, and paste it in. Replace `<repository URL>` with the address of this repository.
+3. Claude goes step by step and stops when you need to click something:
+   - Allow the permission prompt.
+   - Save the skill card.
+   - Open the panel, write anything on the right, and allow sending the first time. This confirms that your comments get through.
+4. In every project you want to add, say “Connect to the progress panel”.
+5. Optional, as a Mac app: open the panel in the Claude desktop app on a Mac, click “···” next to its title, choose Install as app.
+
+So it takes one prompt and a few clicks. Claude can’t make those clicks for you.
+
+If Claude can’t reach GitHub, press Code → Download ZIP on this page and send it the file.
+
+## Languages
+
+The prompt is in English for everyone. Claude works out which language you normally use. If it’s English, it installs right away. If it’s another one, it asks which you want.
+
+All interface texts are in one file. [`lang/en.json`](lang/en.json) is the base and [`lang/zh-CN.json`](lang/zh-CN.json) is a finished Chinese version. The build stops if a text is missing or a placeholder is broken. To change the language later, just tell Claude.
+
+## Where your data is
+
+The panel is created in your own Claude account, and by default only you can open it. The page sends nothing to other websites. Progress, texts and comments of all projects are stored in the panel’s own database.
+
+**Files on your computer.** The panel as it comes can’t open them, and asks for no access to your computer. It shows a file’s name and lets you copy its path. If you install the panel as a desktop app and want it to open files and preview images from your computer, ask Claude to turn on local files. The app then asks for full access when you first open a file or show previews. That permission covers running programs and changing files, although this page only reads image files for previews, opens files and shows them in their folder. If you say no, everything else keeps working. Claude Desktop may ask again after the panel is updated.
+
+Don’t share your installed panel. Anyone who can open it can read everything in it, from every project.
+
+## Known limits
+
+- **Projects don’t always connect by themselves.** With the skill installed, Claude may connect a new project when it starts working there, or it may not. If it doesn’t, say “Connect to the progress panel”.
+- **Each project turns on its own alerts.** If one hasn’t, your comments are saved but nobody answers, and the panel tells you so.
+- **Each project’s Claude writes its own progress.** If it forgets, the panel is out of date. Say “Update the panel” in that project.
+- **In the installed desktop app,** sending comments hasn’t been fully tested. If it doesn’t work, open the panel in your browser or in Claude.
+- It relies on Claude’s artifact features, which may change.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `PROMPT.md` | The prompt to paste |
+| `INSTALL.md` | Installation steps, written for Claude |
+| `index.html` | The panel, empty and ready to use |
+| `demo.html` | Demo with sample data |
+| `rules.md` | How projects register, update and handle comments |
+| `skill/SKILL.md` | The connecting skill |
+| `lang/` | Interface texts, one file per language |
+| `capabilities.json` | The artifact features the panel uses |
+| `src/` | Page source. Run `python3 src/build.py` after changes |
+
+## About
+
+This is not an official Anthropic product. MIT licensed: use it, change it, share it. The icons are drawn for this project, and the fonts are the ones on your computer.
