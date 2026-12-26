@@ -25,8 +25,8 @@ From here on, speak to the user in the language that was settled.
 
 Download the repository into your working directory, not into `/tmp`, because files there may be refused when you upload. Try in this order:
 
-1. `git clone --depth 1 <repository URL>`
-2. The ZIP: `https://codeload.github.com/<owner>/<repo>/zip/refs/heads/main`
+1. `git clone --depth 1 https://github.com/namedassiddhartha/progress-panel`
+2. The ZIP: `https://codeload.github.com/namedassiddhartha/progress-panel/zip/refs/heads/main`
 3. If both fail, ask the user to press Code → Download ZIP on the repository page and send you the file.
 
 You need the original files. Don’t copy `index.html` through a web reading tool, parts would be missing. To check: `index.html` ends with `</html>`, and running `python3 src/build.py` leaves it unchanged.

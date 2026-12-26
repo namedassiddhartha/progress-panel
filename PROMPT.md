@@ -2,7 +2,7 @@
 
 First create a project in Claude Code: open [claude.ai/code](https://claude.ai/code) or the Code tab of the desktop app, select **Projects** in the sidebar (it may be under **More**), then **New project**. Call it “Apps”, for example. The classic projects in claude.ai chat are a different thing and won’t work here.
 
-Then paste one of the two prompts below into it. The result is the same. Replace `<repository URL>` with the address of this repository.
+Then paste one of the two prompts below into it. The result is the same.
 
 The prompts are in English for everyone. If you normally write in another language, Claude asks which one to use, and the panel and its replies will be in that language.
 
@@ -11,7 +11,7 @@ The steps themselves are in [`INSTALL.md`](INSTALL.md), and both prompts follow 
 ## Option 1: the short one
 
 ```text
-Open <repository URL> and follow its INSTALL.md to set up the progress panel in my account.
+Open https://github.com/namedassiddhartha/progress-panel and follow its INSTALL.md to set up the progress panel in my account.
 
 Language: work out which language I normally use from my own messages, my preferences and this project. Don’t count this prompt, it is in English for everyone. If it’s English or you can’t tell, install in English without asking. If it’s clearly another language, ask me once whether to use that language or English. Then use it for the panel and for talking to me.
 
@@ -27,7 +27,7 @@ I don’t know how to code. When I need to click something, tell me where in one
 This one spells out every step, in case you want to see what Claude will do first.
 
 ```text
-Use this repository to set up a progress panel for me: <repository URL>
+Use this repository to set up a progress panel for me: https://github.com/namedassiddhartha/progress-panel
 
 It’s a web page that only I can see, with the progress of all my projects in one place: what needs my decision, my review, or something done by me. I can open any item to read the full text, and what I write there goes back to the right project.
 

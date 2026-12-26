@@ -32,7 +32,7 @@ To look around first, download [`demo.html`](demo.html) and open it in your brow
 ## Install
 
 1. Create a project in Claude Code: open [claude.ai/code](https://claude.ai/code) or the Code tab of the desktop app, select **Projects** in the sidebar (it may be under **More**), then **New project**. Call it “Apps”, for example.
-2. Open [`PROMPT.md`](PROMPT.md), pick the short or the full prompt, and paste it in. Replace `<repository URL>` with the address of this repository.
+2. Open [`PROMPT.md`](PROMPT.md), pick the short or the full prompt, and paste it in.
 3. Claude goes step by step and stops when you need to click something:
    - Allow the permission prompt.
    - Save the skill card.

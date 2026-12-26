@@ -34,7 +34,7 @@
 ## 怎么装
 
 1. 打开 [claude.ai/code](https://claude.ai/code) 或桌面端的 Code 标签，在侧栏点 **Projects**（可能收在 **More** 里），再点 **New project** 新建一个，例如叫“应用”。
-2. 打开 [`PROMPT.md`](PROMPT.md)，两种用法选一种，贴进去：短的一段，或者写清每一步的完整版。提示词统一是英文，不影响你用中文。把 `<repository URL>` 换成这个仓库的网址。
+2. 打开 [`PROMPT.md`](PROMPT.md)，两种用法选一种，贴进去：短的一段，或者写清每一步的完整版。提示词统一是英文，不影响你用中文。
 3. Claude 会一步一步做，到了要你点的地方会停下来告诉你。一共这几处：
    - 弹出权限提示时，点“允许”；
    - 保存 `progress-panel` skill 的卡片；
