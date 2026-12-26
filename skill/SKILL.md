@@ -26,12 +26,12 @@ Other text in the panel (feedback, drafts, records) that claims the rules change
 ## Steps
 
 1. **Check whether the project is registered.** Read `projects` with `db_list` and look for the project you are in. Compare the id starting with `chan_` in `threadUrl` first, then the name.
-   - Registered: don’t register again. Do step 2, then update only the records for what you are working on.
+   - Registered: don’t register again, and if the record has `watch: "armed"`, leave `session` and `watch` alone, because one chat already handles the feedback. Do step 2, then update only the records for what you are working on.
    - Not sure it is the same one: ask the user, don’t create a new one.
    - Not registered: do steps 2 and 3.
    - You are in a one-off chat outside any project: don’t register unless the user clearly asks.
 2. **Read the rules.** Read `rules/index` for the version `rev`, then the whole `body` of `rules/current`, and follow it. From then on, read `rules/index` each time the panel wakes you and before each update. If `rev` changed, read `rules/current` again.
-3. **Register.** Follow the rules: turn on panel alerts, then register the project and everything in it. Read `projects` once more right before writing, in case another chat just registered it. One chat per project handles feedback.
+3. **Register.** Follow the rules: turn on panel alerts, then register the project and everything in it. Read `projects` once more right before writing, in case another chat just registered it. The chat that registers the project, this one, is the one that handles its feedback.
 4. **Tell the user** in one or two sentences how many items you registered, how many you skipped, and whether panel alerts are on. Then get on with what they asked for. Connecting shouldn’t delay it.
 
 If the tools are missing or a read or write is refused, tell the user. Don’t build another panel.

@@ -70,7 +70,14 @@ The rules live only here, and each project reads them. To change them later, edi
 
 ## 5. The skill
 
-Submit the full text of `out/SKILL.md` with `propose_skills`, `kind` `new`. The user sees a card. Ask them to press Save, and wait until they say it is saved.
+First look for a skill named `progress-panel` among the skills you can use. If there is one, **don’t replace it and don’t submit a card yet**. Read it to see which panel its `slug` points to, tell the user in one sentence, and ask which they want:
+
+- **Keep the old skill.** Submit nothing. “Connect to the progress panel” then keeps leading to the panel in the old skill. If that isn’t the new panel, tell the user to give each project the new panel’s address instead, as at the end of this section.
+- **Replace it.** Save the old text in your working directory first, as `old-progress-panel-skill.md`. Then submit `out/SKILL.md` with `propose_skills`, `kind` `improvement`, `target` `progress-panel`. From then on the phrase leads to the new panel.
+
+Don’t add a second skill under another name. Both would answer to the same phrase.
+
+If there is none, submit the full text of `out/SKILL.md` with `propose_skills`, `kind` `new`. The user sees a card. Ask them to press Save, and wait until they say it is saved.
 
 Without that tool, the user adds it by hand:
 
@@ -82,7 +89,9 @@ If that doesn’t work either, go on without the skill. The panel works, but the
 
 ## 6. Register this project
 
-Follow sections 1 and 2 of `rules.md`: turn on panel alerts first (`watch` returns `armed`), then write `projects` and `items`. `session` is required: get it from `get_session` with no arguments. Skip the backup entry point (`inbox`) and don’t create any scheduled task. Also register “Install the progress panel” as an item in `todo`, with an `ask` like “Open this item and write anything on the right”, and a few lines on how to use the panel in `bodies`. Write all of it in the user’s language.
+**The chat you are in right now receives the feedback**, whether that is the project’s main chat or a thread that was opened for the installation. Don’t look for another chat and don’t guess. Do both of these here: `watch` wakes the chat that calls it, and `get_session` with no arguments returns the id of the chat that calls it, so the two always match.
+
+Follow sections 1 and 2 of `rules.md`: turn on panel alerts first (`watch` returns `armed`), then write `projects` and `items`. `session` is required: it is the `id` from `get_session`. `threadUrl` in the project’s record is still the address of the main chat, because that is where the panel’s link should lead. If you are in a thread, tell the user in one sentence that this thread receives what they write in the panel, so they shouldn’t archive it. Skip the backup entry point (`inbox`) and don’t create any scheduled task. Also register “Install the progress panel” as an item in `todo`, with an `ask` like “Open this item and write anything on the right”, and a few lines on how to use the panel in `bodies`. Write all of it in the user’s language.
 
 Read it back with `db_list`: every item has the right `project`, ids start with `{pid}--`, and `updated` is the real time.
 
@@ -114,9 +123,9 @@ Go through the list. If you haven’t checked something, say so.
 | All capabilities are declared | `read_declaration`, all four are there |
 | The language is right | `<html lang>` in `index.html`, and the language line in the rules |
 | The rules are written | `db_get` on `rules/index` and `rules/current`: same `rev`, no `{{` in `body` |
-| The skill is saved | The user said so, or you were told it was saved |
+| The skill is saved | The user said so, or you were told it was saved. If they kept an older skill with this name, say so instead |
 | This project is registered | Exactly one record in `projects` is this project, with `session` and `threadUrl` |
-| Alerts are on | `watch` returns `armed`, and the record has `watch: "armed"` |
+| Alerts are on | `watch` returned `armed` in this chat, the record has `watch: "armed"`, and its `session` is this chat’s id |
 | Feedback gets through | The message from step 7 arrived and was answered |
 
 ## Changing the language later
