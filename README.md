@@ -1,12 +1,34 @@
 # Progress Panel
 
-One page for the progress of all your Claude projects: what needs your decision, what needs your review, what you have to do yourself, what is moving and what has stalled. Open an item to read the full text, say what to change, and your comment goes back to the project it belongs to.
+You have three videos and an app going with Claude, each in its own project. One is waiting for you to approve a script, another needs a cover, and the third has been stuck since yesterday on a question you never saw. To find out, you open every chat.
+
+This panel puts all of it on one page: what needs your decision, what needs your review, what is moving, and what has stalled. You answer right there, and your answer goes back to the project it belongs to.
 
 [中文说明](README.zh-CN.md)
 
-![14-second demo: pick an item, say what to change, see the change](docs/demo-en.gif)
+![Demo: see what is waiting, ask for a shorter paragraph, pick a cover](docs/demo-en.gif)
 
-The demo uses sample data and Claude’s reply is simulated. In real use you wait until Claude has finished, and how long that takes depends on the work. Sharper video to download: [English](docs/demo-en.mp4), [中文](docs/demo-zh.mp4).
+The demo uses sample data and Claude’s replies are simulated. In real use you wait until Claude has finished, and how long that takes depends on the work. Sharper video to download: [English](docs/demo-en.mp4), [中文](docs/demo-zh.mp4).
+
+## Who it’s for
+
+People who work on several things with Claude at once and often have to make the call. It’s mainly meant for two groups.
+
+**You make videos, posts or articles.** There is always a script to read, a title to choose or a cover to pick. Read the script in the panel and say “make the third paragraph shorter”. Only that paragraph changes, and you see what is different. Compare covers side by side, also at phone size, and click the one you want.
+
+![Three covers side by side, with one recommended](docs/covers.png)
+
+**You build your own product,** with or without knowing how to code. Claude asks where to store the data, whether the home screen is right, what to build next. Each question comes with the options, what each one means, and what Claude recommends. You pick one, and it carries on.
+
+![A product decision with two options](docs/plan.png)
+
+It also fits if you:
+
+- do freelance work, with one project per client;
+- have several research topics, papers or reports on the go;
+- use Claude for a job hunt, a move or a trip.
+
+If you only ask Claude a question now and then, you don’t need this.
 
 ## What it does
 
