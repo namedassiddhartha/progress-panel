@@ -389,7 +389,7 @@ const jump=x=>{const c=chatOf(x);return c?out(c[0],c[1],str(x.name)):""};
 const slim=x=>el("div","row1",mark1(x),el("div","txt",el("div","l1",pickRow(btn("r",open(x),str(x.name)),x),tag(day(ms(x.updated))),gist(x)),x.about?"":role(x)==="done"&&x.result?el("p","",cut(str(x.result),80)):""),role(x)==="done"?"":binBtn(x),jump(x));
 /* Only projects are cards: how many wait, the two most urgent, last update */
 const thumb=x=>{const u=pics(x).map(f=>shots.get(f.path)).find(Boolean);if(!u)return"";const im=el("img");im.alt="";im.src=u;return im};
-const tile=(p,on)=>{const xs=of(p.id),w=inTurn(xs.filter(wait)),d=xs.filter(x=>role(x)==="doing"&&!calm(x)),z=xs.filter(calm).length,n=xs.filter(x=>role(x)==="done").length,last=Math.max(0,...xs.map(x=>ms(x.updated)));
+const tile=(p,on)=>{const xs=of(p.id),w=newest(xs.filter(wait)),d=newest(xs.filter(x=>role(x)==="doing"&&!calm(x))),z=xs.filter(calm).length,n=xs.filter(x=>role(x)==="done").length,last=Math.max(0,...xs.map(x=>ms(x.updated)));
   return card(p,on,el("div","top",box(p),key(btn("r",()=>go("p-"+p.id),pn(p)),"c-"+p.id)),el("hr"),
     el("p","lab",tag(w.length?tr("{n} waiting for you",{n:w.length}):tr("Nothing waiting"),"",w.length?"blue":""),w.some(x=>role(x)==="todo")?tag(tr("{n} for you to do",{n:w.filter(x=>role(x)==="todo").length})):""),...w.slice(0,2).map(x=>nest(str(x.name),many(x).length>1?tr("{n} decisions for you",{n:many(x).length}):asks(x)[0].ask,thumb(x))),w.length>2?el("p","rest",tr("{n} more",{n:w.length-2})):"",
     d.length?el("div","plan",el("b","",tr("In progress")),...d.slice(0,3).map(x=>el("p","",mark1(x),el("span","",str(x.name)))),d.length>3?el("p","rest",tr("{n} more",{n:d.length-3})):""):"",
