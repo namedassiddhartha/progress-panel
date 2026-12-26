@@ -35,7 +35,7 @@ Read `index.html`, `rules.md` and `skill/SKILL.md`. The page must not make any o
 
 **Permissions.** `capabilities.json` asks for four things: `db` stores the data, `comments` sends the user’s feedback to Claude, `assets` stores images they add, and `desktop` lets them install the panel as an app. The page as it comes asks for no access to the computer.
 
-**Local files (optional, only if the user asks).** `python3 src/build.py --local-files` adds the `full-access` permission to the page. It matters only in the installed desktop app, where the panel can then open files, show them in their folder and preview images. Tell the user before you turn it on: the app asks when they first open a file or show previews, and may ask again after an update. The permission covers running programs and changing files, but this page only uses `readFile`, `stat`, `openPath` and `showItemInFolder`. If they refuse, only opening and previewing stop working. The option can be combined with a language file.
+**Desktop chats and local files (optional, only if the user asks).** `python3 src/build.py --local-files` adds the `full-access` permission to the page. It matters only in the installed desktop app. There, chat links then open in the Claude desktop app instead of the browser, and the panel can open files, show them in their folder and preview images. Tell the user before you turn it on: the app asks the first time they open a chat or a file or show previews, and asks again after each update of the panel. The permission covers running programs and changing files. This page only uses `readFile`, `stat`, `openPath` and `showItemInFolder`, and runs the system’s own open command, with a `claude://` chat link and nothing else. If they refuse, chats open in the browser, and files can’t be opened or previewed. The option can be combined with a language file.
 
 **English:** nothing more to do here.
 
@@ -110,7 +110,7 @@ If the user says they sent it and you weren’t woken, read `send` and `err` in 
 ## 8. What to tell the user
 
 - For other projects: say “Connect to the progress panel” in each one (`@connect` in the language file). New projects sometimes connect by themselves, but not always.
-- To install it as a Mac app: open the panel in the Claude desktop app on the Mac, click “···” next to its title, and choose Install as app.
+- To install it as a Mac app: open the panel in the Claude desktop app on the Mac, click “···” next to its title, and choose Install as app. Chat links in it open in the browser. If they would rather have the Claude desktop app, they can ask you to turn on “Desktop chats and local files” from step 2. Mention the permission it needs.
 - If you didn’t ask about the language: “If you’d like the panel in another language, just tell me.”
 
 ## 9. Final check

@@ -151,7 +151,7 @@ dialog.big{border:0;padding:0;margin:auto;width:min(1360px,calc(100vw - 40px));h
 .bin{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:4px;min-height:25px;padding:0 8px;border-radius:7px;font-size:12.5px;color:var(--ink2)}.bin svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.bin:hover{background:light-dark(rgb(0 0 0/.07),rgb(255 255 255/.1))}
 .row1>.bin,.foot>.bin{opacity:0}.row1:hover>.bin,.it:hover .foot>.bin,.row1:focus-within>.bin,.it:focus-within .foot>.bin,.bin:focus-visible{opacity:1}@media(hover:none){.row1>.bin,.foot>.bin{opacity:.6}}
 .foot>.bin span,.acts .bin svg{display:none}.acts .bin{padding:0 9px}@media(max-width:959px){.row1>.bin span,#top .bin span{display:none}}@media(max-width:479px){#top .bin{min-width:36px;justify-content:center}}
-#toast button{margin-inline-start:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:inherit}#toast form{display:flex;gap:4px;align-items:center}#toast input{width:min(260px,50vw);font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;outline:0;padding:2px 0}#toast input::placeholder{color:inherit;opacity:.6}
+#toast button,#toast a{margin-inline-start:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:inherit}#toast form{display:flex;gap:4px;align-items:center}#toast input{width:min(260px,50vw);font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid currentColor;outline:0;padding:2px 0}#toast input::placeholder{color:inherit;opacity:.6}
 
 .lab{display:flex;flex-wrap:wrap;gap:4px 6px}
 #nav .k{flex:none;white-space:nowrap}

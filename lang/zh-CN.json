@@ -324,5 +324,7 @@
  "中": "中",
  "Say “Connect to the progress panel” in any project. It shows up here once it has registered.": "在任何一个 project 里说一句“接入进度面板”，它登记后就会出现在这里。",
  "Can’t load right now": "暂时读不到",
- "Check that you’re signed in, then open the panel again.": "请确认已登录，再重新打开。"
+ "Check that you’re signed in, then open the panel again.": "请确认已登录，再重新打开。",
+ "Open on the web": "用网页打开",
+ "The Claude desktop app didn’t open.": "Claude 桌面端没有打开。"
 }

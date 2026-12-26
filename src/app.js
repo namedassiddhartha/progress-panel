@@ -154,7 +154,11 @@ const piece=(x,g,on)=>{const st=stepName(x),w=wait(x),hot=w&&!answered(x);
     el("div","foot",mark1(x),el("span","",st),when(x),binBtn(x),jump(x)),w&&!many(x).length?goBtn(x,asks(x)[0]):"");c.classList.add("it");return c};
 /* Open the chat: the item's own if it has one, otherwise the project's main chat, and the label says which */
 const chatOf=x=>{const p=pj(x.project),u=x.threadUrl,own=web(u)&&u!==p?.threadUrl&&!(u.includes("/code/project/")&&!/[?&]thread=./.test(u));return own?[x.threadUrl,tr("Chat")]:web(p?.threadUrl)?[p.threadUrl,tr("Main chat")]:null};
-const out=(u,t,name)=>{const a=el("a","out",el("span","",t),sv("","M7 5.5h7.5V13M14.2 5.8L5.5 14.5"));a.href=u;a.target="_blank";a.rel="noopener";a.title=tr("Open: {what}",{what:t});a.ariaLabel=a.title+(name?tr(": ")+name:"");return a};
+// Chat links open in the Claude desktop app when this page is an installed app with full access; a page elsewhere can't, so there they stay web links.
+let openIn="";const howOpen=async()=>{let v="";if(disk())try{if(/^(granted|prompt)$/.test(await desk.permissions.state("full-access")))v=await desk.os.platform()}catch{}openIn=v};
+const inApp=u=>/^https:\/\/claude\.ai\/(chat|project|code\/project)\/[\w-]+(\?thread=[\w-]+)?$/.test(u)?u.replace("https:","claude:"):"";
+const openChat=d=>new Promise((ok,no)=>{const[c,...k]={darwin:["open"],win32:["rundll32.exe","url.dll,FileProtocolHandler"]}[openIn]||["xdg-open"],p=desk.childProcess.spawn(c,[...k,d]);p.on("error",no);p.on("exit",n=>n?no(Error("exit "+n)):ok())});
+const out=(u,t,name)=>{const a=el("a","out",el("span","",t),sv("","M7 5.5h7.5V13M14.2 5.8L5.5 14.5"));a.href=u;a.target="_blank";a.rel="noopener";a.title=tr("Open: {what}",{what:t});a.ariaLabel=a.title+(name?tr(": ")+name:"");a.addEventListener("click",e=>{const d=openIn&&inApp(u);if(!d||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openChat(d).catch(()=>{const w=el("a","",tr("Open on the web"));w.href=u;w.target="_blank";w.rel="noopener";toast(tr("The Claude desktop app didn’t open."),w)}).finally(howOpen)});return a};
 const jump=x=>{const c=chatOf(x);return c?out(c[0],c[1],str(x.name)):""};
 const slim=x=>el("div","row1",mark1(x),el("div","txt",el("div","l1",pickRow(btn("r",open(x),str(x.name)),x),tag(day(ms(x.updated))),gist(x)),x.about?"":role(x)==="done"&&x.result?el("p","",cut(str(x.result),80)):""),role(x)==="done"?"":binBtn(x),jump(x));
 /* Only projects are cards: how many wait, the two most urgent, last update */
@@ -676,5 +680,5 @@ draw();
   sub("projects",r=>{P=r.sort((a,b)=>(a.order??1e6)-(b.order??1e6)||(a.id<b.id?-1:1))});sub("items",r=>{const c=k=>typeof k==="string"?k.replace(/^\s*(推荐\s*[：:，,]?|recommend(ed|ation)?\s*:)\s*/i,""):k;I=r.map(x=>({...x,rec:c(x.rec),...(Array.isArray(x.asks)?{asks:x.asks.map(a=>a&&typeof a==="object"?{...a,rec:c(a.rec)}:a)}:{})}))});sub("feedback",r=>{F=r});sub("images",r=>{G=r.filter(d=>blob(d.url)&&d.item&&d.key)})})().catch(()=>{late=true;soon()});
 (async()=>{assets=await window.claude?.use?.("assets")||null;soon()})().catch(()=>{});
 (async()=>{cm=await window.claude?.use?.("comments")||null})().catch(()=>{});
-(async()=>{desk=await window.claude?.use?.("desktop")||null;asked1=true;if(desk?.app)desk.app.dock.setIcon(icon()).catch(()=>{});await checkInst();soon()})().catch(()=>{asked1=true;foot()});
+(async()=>{desk=await window.claude?.use?.("desktop")||null;asked1=true;if(desk?.app)desk.app.dock.setIcon(icon()).catch(()=>{});howOpen();addEventListener("focus",howOpen);setTimeout(howOpen,5000);await checkInst();soon()})().catch(()=>{asked1=true;foot()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&asked1&&inst!=="installed")checkInst(9)});
