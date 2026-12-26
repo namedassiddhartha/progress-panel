@@ -4,7 +4,7 @@ You have three videos and an app going with Claude, each in its own project. One
 
 This panel puts all of it on one page: what needs your decision, what needs your review, what is moving, and what has stalled. You answer right there, and your answer goes back to the project it belongs to.
 
-[中文说明](README.zh-CN.md)
+[中文说明](README.zh-CN.md) · Using Codex instead of Claude? See the [Codex version](codex/README.md) (early version).
 
 ![Demo: see what is waiting, ask for a shorter paragraph, pick a cover](docs/demo-en.gif)
 

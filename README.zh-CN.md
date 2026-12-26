@@ -4,7 +4,7 @@
 
 这个面板把它们放到一个页面上：哪些等你决定、哪些等你审、哪些在做、哪些停了。你直接在上面回，回的话会送到对应的 project。
 
-[English](README.md)
+[English](README.md) · 用的是 Codex？看 [Codex 版](codex/README.zh-CN.md)（早期版本）。
 
 ![演示：看哪些事在等你，说一句改短一段，选一张封面](docs/demo-zh.gif)
 

@@ -1,0 +1,838 @@
+{
+ "en": {
+  "tasks": [
+   {
+    "id": "00000000-0000-0000-0000-000000000001",
+    "title": "Where to store the data",
+    "project": "d:/demo/app",
+    "projectName": "Budget app",
+    "cwd": "/demo/app",
+    "group": "answer",
+    "why": "asked",
+    "ago": 420,
+    "turn": "turn-1",
+    "last": "The data can stay on the phone, or sync to a cloud drive. Syncing takes two more days, but survives a new phone. Which one do you want?"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000002",
+    "title": "Add image compression to the site",
+    "project": "d:/demo/site",
+    "projectName": "Personal site",
+    "cwd": "/demo/site",
+    "group": "answer",
+    "why": "approve",
+    "ago": 95,
+    "turn": "turn-2",
+    "last": "",
+    "command": "npm install sharp",
+    "reason": "Needs to download from the internet"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000003",
+    "title": "Pick the main cover color",
+    "project": "d:/demo/video",
+    "projectName": "AI short film",
+    "cwd": "/demo/video",
+    "group": "answer",
+    "why": "choose",
+    "ago": 1500,
+    "turn": "turn-3",
+    "last": "",
+    "questions": [
+     {
+      "text": "Which main color for the cover?",
+      "options": [
+       {
+        "label": "Dark blue",
+        "about": "Like the metro at night, the figure stands out"
+       },
+       {
+        "label": "Warm yellow",
+        "about": "Like the lights in the carriage, softer"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000004",
+    "title": "Rewrite the home page text",
+    "project": "d:/demo/site",
+    "projectName": "Personal site",
+    "cwd": "/demo/site",
+    "group": "review",
+    "why": "finished",
+    "ago": 2400,
+    "turn": "turn-4",
+    "last": "The home page text is done. The headline is half as long and only one button is left."
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000005",
+    "title": "Fix the export button",
+    "project": "d:/demo/app",
+    "projectName": "Budget app",
+    "cwd": "/demo/app",
+    "group": "review",
+    "why": "finished",
+    "ago": 7300,
+    "turn": "turn-5",
+    "last": "Fixed. The button was wired up before the table had loaded."
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000006",
+    "title": "Build the monthly summary page",
+    "project": "d:/demo/app",
+    "projectName": "Budget app",
+    "cwd": "/demo/app",
+    "group": "working",
+    "why": "running",
+    "ago": 20,
+    "turn": "turn-6",
+    "last": "The page layout is ready. Connecting the data now.",
+    "plan": [
+     {
+      "step": "Read the code",
+      "status": "completed"
+     },
+     {
+      "step": "Build the layout",
+      "status": "completed"
+     },
+     {
+      "step": "Connect the data",
+      "status": "in_progress"
+     },
+     {
+      "step": "Test",
+      "status": "pending"
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000007",
+    "title": "Tidy up the shot list",
+    "project": "d:/demo/video",
+    "projectName": "AI short film",
+    "cwd": "/demo/video",
+    "group": "working",
+    "why": "running",
+    "ago": 45,
+    "turn": "turn-7",
+    "last": "Renumbering by scene."
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000008",
+    "title": "Move to the new domain",
+    "project": "d:/demo/site",
+    "projectName": "Personal site",
+    "cwd": "/demo/site",
+    "group": "stopped",
+    "why": "interrupted",
+    "ago": 172800,
+    "turn": "turn-8",
+    "last": "One step left: changing the DNS record."
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000009",
+    "title": "Compare three recording apps",
+    "project": "none",
+    "projectName": "",
+    "cwd": "",
+    "group": "review",
+    "why": "finished",
+    "ago": 86400,
+    "turn": "turn-9",
+    "last": "Done. I recommend the second one: it’s free and exports a transcript."
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000014",
+    "title": "Set up the project",
+    "project": "d:/demo/app",
+    "projectName": "Budget app",
+    "cwd": "/demo/app",
+    "group": "earlier",
+    "why": "old",
+    "ago": 1555200,
+    "turn": null,
+    "last": ""
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000015",
+    "title": "Add dark mode",
+    "project": "d:/demo/site",
+    "projectName": "Personal site",
+    "cwd": "/demo/site",
+    "group": "earlier",
+    "why": "old",
+    "ago": 1987200,
+    "turn": null,
+    "last": ""
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000016",
+    "title": "First draft of the script",
+    "project": "d:/demo/video",
+    "projectName": "AI short film",
+    "cwd": "/demo/video",
+    "group": "earlier",
+    "why": "old",
+    "ago": 2419200,
+    "turn": null,
+    "last": ""
+   }
+  ],
+  "threads": {
+   "00000000-0000-0000-0000-000000000001": [
+    {
+     "id": "turn-1",
+     "items": [
+      {
+       "who": "you",
+       "text": "Work out where the entries should be stored",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "I looked at the code. Entries are only on the phone, with no backup.\n\n**Two ways**\n\n- **Phone only**: quickest, but gone with the phone\n- **Cloud drive**: two more days, survives a new phone\n\nI recommend the cloud drive, because adding it later is a lot of work. Which one do you want?",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000002": [
+    {
+     "id": "turn-2",
+     "items": [
+      {
+       "who": "you",
+       "text": "The images are too big, compress them",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "First I’ll install a tool that compresses images.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000003": [
+    {
+     "id": "turn-3",
+     "items": [
+      {
+       "who": "you",
+       "text": "Settle on a main color for the cover",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "I made two directions and need you to pick one.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000004": [
+    {
+     "id": "turn-4",
+     "items": [
+      {
+       "who": "you",
+       "text": "The home page is too wordy, shorten it",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "The home page text is done. The headline is half as long and only one button is left.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": [
+      "index.html",
+      "home.css"
+     ]
+    }
+   ],
+   "00000000-0000-0000-0000-000000000005": [
+    {
+     "id": "turn-5",
+     "items": [
+      {
+       "who": "you",
+       "text": "The export button does nothing",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "Fixed. The button was wired up before the table had loaded.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": [
+      "export.js"
+     ]
+    }
+   ],
+   "00000000-0000-0000-0000-000000000006": [
+    {
+     "id": "turn-6",
+     "items": [
+      {
+       "who": "you",
+       "text": "Add a page that shows monthly spending",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "The page layout is ready. Connecting the data now.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000007": [
+    {
+     "id": "turn-7",
+     "items": [
+      {
+       "who": "you",
+       "text": "Sort the shots by scene",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "Renumbering by scene.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000008": [
+    {
+     "id": "turn-8",
+     "items": [
+      {
+       "who": "you",
+       "text": "Move the site to the new domain",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "One step left: changing the DNS record.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000009": [
+    {
+     "id": "turn-9",
+     "items": [
+      {
+       "who": "you",
+       "text": "Compare three recording apps for me",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "Done. I recommend the second one: it’s free and exports a transcript.",
+       "images": 0
+      }
+     ],
+     "commands": 0,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000014": [
+    {
+     "id": "turn-20",
+     "items": [
+      {
+       "who": "you",
+       "text": "Set up the project",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "Done.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000015": [
+    {
+     "id": "turn-21",
+     "items": [
+      {
+       "who": "you",
+       "text": "Add dark mode",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "Done.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000016": [
+    {
+     "id": "turn-22",
+     "items": [
+      {
+       "who": "you",
+       "text": "First draft of the script",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "Done.",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ]
+  }
+ },
+ "zh": {
+  "tasks": [
+   {
+    "id": "00000000-0000-0000-0000-000000000001",
+    "title": "数据存在哪里",
+    "project": "d:/demo/app",
+    "projectName": "记账 App",
+    "cwd": "/demo/app",
+    "group": "answer",
+    "why": "asked",
+    "ago": 420,
+    "turn": "turn-1",
+    "last": "数据可以只存在手机里，也可以同步到网盘。同步要多做两天，但换手机能找回。你想要哪一种？"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000002",
+    "title": "给网站装图片压缩工具",
+    "project": "d:/demo/site",
+    "projectName": "个人网站",
+    "cwd": "/demo/site",
+    "group": "answer",
+    "why": "approve",
+    "ago": 95,
+    "turn": "turn-2",
+    "last": "",
+    "command": "npm install sharp",
+    "reason": "需要联网下载"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000003",
+    "title": "选封面的主色",
+    "project": "d:/demo/video",
+    "projectName": "AI 短片",
+    "cwd": "/demo/video",
+    "group": "answer",
+    "why": "choose",
+    "ago": 1500,
+    "turn": "turn-3",
+    "last": "",
+    "questions": [
+     {
+      "text": "封面主色用哪个？",
+      "options": [
+       {
+        "label": "深蓝",
+        "about": "像夜里的地铁，人物更突出"
+       },
+       {
+        "label": "暖黄",
+        "about": "像车厢灯光，更温和"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000004",
+    "title": "改首页文案",
+    "project": "d:/demo/site",
+    "projectName": "个人网站",
+    "cwd": "/demo/site",
+    "group": "review",
+    "why": "finished",
+    "ago": 2400,
+    "turn": "turn-4",
+    "last": "首页文案改好了，标题从 18 个字减到 9 个字，按钮只留一个。"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000005",
+    "title": "修导出按钮没反应",
+    "project": "d:/demo/app",
+    "projectName": "记账 App",
+    "cwd": "/demo/app",
+    "group": "review",
+    "why": "finished",
+    "ago": 7300,
+    "turn": "turn-5",
+    "last": "修好了。原因是按钮在表格加载完之前就绑定了事件。"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000006",
+    "title": "做月度统计页",
+    "project": "d:/demo/app",
+    "projectName": "记账 App",
+    "cwd": "/demo/app",
+    "group": "working",
+    "why": "running",
+    "ago": 20,
+    "turn": "turn-6",
+    "last": "页面框架好了，正在接数据。",
+    "plan": [
+     {
+      "step": "看现有代码",
+      "status": "completed"
+     },
+     {
+      "step": "做页面框架",
+      "status": "completed"
+     },
+     {
+      "step": "接数据",
+      "status": "in_progress"
+     },
+     {
+      "step": "测试",
+      "status": "pending"
+     }
+    ]
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000007",
+    "title": "整理分镜表",
+    "project": "d:/demo/video",
+    "projectName": "AI 短片",
+    "cwd": "/demo/video",
+    "group": "working",
+    "why": "running",
+    "ago": 45,
+    "turn": "turn-7",
+    "last": "正在按场景重新编号。"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000008",
+    "title": "换新域名",
+    "project": "d:/demo/site",
+    "projectName": "个人网站",
+    "cwd": "/demo/site",
+    "group": "stopped",
+    "why": "interrupted",
+    "ago": 172800,
+    "turn": "turn-8",
+    "last": "还差最后一步：改 DNS 记录。"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000009",
+    "title": "比较三款录音软件",
+    "project": "none",
+    "projectName": "",
+    "cwd": "",
+    "group": "review",
+    "why": "finished",
+    "ago": 86400,
+    "turn": "turn-9",
+    "last": "比较好了，推荐第二款：免费，能直接导出文字稿。"
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000014",
+    "title": "搭项目骨架",
+    "project": "d:/demo/app",
+    "projectName": "记账 App",
+    "cwd": "/demo/app",
+    "group": "earlier",
+    "why": "old",
+    "ago": 1555200,
+    "turn": null,
+    "last": ""
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000015",
+    "title": "做深色模式",
+    "project": "d:/demo/site",
+    "projectName": "个人网站",
+    "cwd": "/demo/site",
+    "group": "earlier",
+    "why": "old",
+    "ago": 1987200,
+    "turn": null,
+    "last": ""
+   },
+   {
+    "id": "00000000-0000-0000-0000-000000000016",
+    "title": "写剧本第一版",
+    "project": "d:/demo/video",
+    "projectName": "AI 短片",
+    "cwd": "/demo/video",
+    "group": "earlier",
+    "why": "old",
+    "ago": 2419200,
+    "turn": null,
+    "last": ""
+   }
+  ],
+  "threads": {
+   "00000000-0000-0000-0000-000000000001": [
+    {
+     "id": "turn-1",
+     "items": [
+      {
+       "who": "you",
+       "text": "看看账目数据存在哪里合适",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "我看了现在的代码，账目只存在手机里，还没有备份。\n\n**两种做法**\n\n- **只存在手机里**：最快，换手机就没了\n- **同步到网盘**：多两天，换手机能找回\n\n我推荐同步到网盘，以后再加会很麻烦。你想要哪一种？",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000002": [
+    {
+     "id": "turn-2",
+     "items": [
+      {
+       "who": "you",
+       "text": "图片太大了，压缩一下",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "我先装一个压缩图片的工具。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000003": [
+    {
+     "id": "turn-3",
+     "items": [
+      {
+       "who": "you",
+       "text": "给封面定一个主色",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "我做了两个方向，需要你选一个。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000004": [
+    {
+     "id": "turn-4",
+     "items": [
+      {
+       "who": "you",
+       "text": "首页太啰嗦，改短一点",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "首页文案改好了，标题从 18 个字减到 9 个字，按钮只留一个。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": [
+      "index.html",
+      "home.css"
+     ]
+    }
+   ],
+   "00000000-0000-0000-0000-000000000005": [
+    {
+     "id": "turn-5",
+     "items": [
+      {
+       "who": "you",
+       "text": "导出按钮点了没反应",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "修好了。原因是按钮在表格加载完之前就绑定了事件。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": [
+      "export.js"
+     ]
+    }
+   ],
+   "00000000-0000-0000-0000-000000000006": [
+    {
+     "id": "turn-6",
+     "items": [
+      {
+       "who": "you",
+       "text": "加一个每月花了多少的页面",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "页面框架好了，正在接数据。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000007": [
+    {
+     "id": "turn-7",
+     "items": [
+      {
+       "who": "you",
+       "text": "分镜按场景排好",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "正在按场景重新编号。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000008": [
+    {
+     "id": "turn-8",
+     "items": [
+      {
+       "who": "you",
+       "text": "换到新域名",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "还差最后一步：改 DNS 记录。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000009": [
+    {
+     "id": "turn-9",
+     "items": [
+      {
+       "who": "you",
+       "text": "帮我比较三款录音软件",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "比较好了，推荐第二款：免费，能直接导出文字稿。",
+       "images": 0
+      }
+     ],
+     "commands": 0,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000014": [
+    {
+     "id": "turn-20",
+     "items": [
+      {
+       "who": "you",
+       "text": "搭项目骨架",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "做好了。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000015": [
+    {
+     "id": "turn-21",
+     "items": [
+      {
+       "who": "you",
+       "text": "做深色模式",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "做好了。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ],
+   "00000000-0000-0000-0000-000000000016": [
+    {
+     "id": "turn-22",
+     "items": [
+      {
+       "who": "you",
+       "text": "写剧本第一版",
+       "images": 0
+      },
+      {
+       "who": "codex",
+       "text": "做好了。",
+       "images": 0
+      }
+     ],
+     "commands": 4,
+     "files": []
+    }
+   ]
+  }
+ }
+}
