@@ -4,7 +4,9 @@ One page for the progress of all your Claude projects: what needs your decision,
 
 [中文说明](README.zh-CN.md)
 
-![Overview](docs/overview.png)
+![14-second demo: pick an item, say what to change, see the change](docs/demo-en.gif)
+
+The demo uses sample data and Claude’s reply is simulated. In real use you wait until Claude has finished, and how long that takes depends on the work. Sharper video to download: [English](docs/demo-en.mp4), [中文](docs/demo-zh.mp4).
 
 ## What it does
 
@@ -17,8 +19,6 @@ One page for the progress of all your Claude projects: what needs your decision,
 - **In your language.** The panel is in English. If you use another language, Claude translates it while installing.
 
 ![Reading and chatting](docs/reader.png)
-
-14-second demo: [English](docs/demo-en.mp4), [中文](docs/demo-zh.mp4). The demo uses sample data and Claude’s reply is simulated. In real use you wait until Claude has finished, and how long that takes depends on the work.
 
 To look around first, download [`demo.html`](demo.html) and open it in your browser. It contains only sample data.
 
