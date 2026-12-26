@@ -86,7 +86,7 @@ const stateOf=t=>t.turn+'|'+t.why
 const G=t=>{const m=data.marks[t.id];return m&&t.turn&&m.turn===stateOf(t)?m.mark:t.group}
 const pname=t=>t.projectName||T('none')
 const title=t=>t.title.split('\n')[0]||'…'
-async function load(){try{const d=await api('/api/tasks');shift=d.now-Date.now()/1000;data=d;err=''}catch(e){err=e.message}
+async function load(){try{const d=await api('/api/tasks');shift=d.now-Date.now()/1000;d.tasks.sort((a,b)=>b.updated-a.updated);data=d;err=''}catch(e){err=e.message}
  const s=JSON.stringify([data&&data.tasks.map(t=>[t.id,t.title,t.group,t.why,t.turn,t.last,t.plan,Math.floor((data.now-t.updated)/60)]),data&&data.marks,err]);if(s!==sig){sig=s;draw()}}
 function counts(k){return data.tasks.filter(t=>(k==='all'||t.project===k)&&['answer','review'].includes(G(t))).length}
 function draw(){document.documentElement.lang=lang==='zh'?'zh-CN':'en';drawNav();if(sel)refreshDet();else drawList()}
