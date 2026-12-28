@@ -61,7 +61,7 @@ To look around first, download [`demo.html`](demo.html) and open it in your brow
    - Allow the permission prompt.
    - Save the skill card.
    - Open the panel, write anything on the right, and allow sending the first time. This confirms that your comments get through.
-4. In every project you want to add, say “Connect to the progress panel”.
+4. In every project you want to add, say “Connect to the progress panel”. Or press “Add a project” under the project list in the panel, copy the prompt it shows, and send that. It also works where the skill isn’t available.
 5. Optional, as a Mac app: open the panel in the Claude desktop app on a Mac, click “···” next to its title, choose Install as app.
 
 So it takes one prompt and a few clicks. Claude can’t make those clicks for you.

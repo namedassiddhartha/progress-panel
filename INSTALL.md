@@ -109,7 +109,7 @@ If the user says they sent it and you weren’t woken, read `send` and `err` in 
 
 ## 8. What to tell the user
 
-- For other projects: say “Connect to the progress panel” in each one (`@connect` in the language file). New projects sometimes connect by themselves, but not always.
+- For other projects: say “Connect to the progress panel” in each one (`@connect` in the language file). New projects sometimes connect by themselves, but not always. “Add a project” under the project list in the panel gives a prompt that does the same without the skill.
 - To install it as a Mac app: open the panel in the Claude desktop app on the Mac, click “···” next to its title, and choose Install as app. Chat links in it open in the browser. If they would rather have the Claude desktop app, they can ask you to turn on “Desktop chats and local files” from step 2. Mention the permission it needs.
 - If you didn’t ask about the language: “If you’d like the panel in another language, just tell me.”
 
