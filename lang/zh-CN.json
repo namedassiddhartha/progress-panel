@@ -342,5 +342,10 @@
  "no answer": "没有回应",
  "not yet": "还没同步过",
  "Sync now": "同步进度",
- "Every project checks its chats and writes its latest progress here": "让每个 project 核对自己的对话，把最新进展写到这里"
+ "Every project checks its chats and writes its latest progress here": "让每个 project 核对自己的对话，把最新进展写到这里",
+ "To open the Claude desktop app, this panel needs full access.": "要先允许“完整权限”，才能打开 Claude 桌面端。",
+ "Permissions": "去允许",
+ "Full access isn’t available right now, so the desktop app can’t be opened.": "现在拿不到完整权限，没法打开桌面端。",
+ "Sent to the Claude desktop app.": "已交给 Claude 桌面端打开。",
+ "From here, chats open on the web. The panel’s Mac or Windows app can open them in the Claude desktop app.": "在这里只能打开网页版。装成应用的面板可以用 Claude 桌面端打开。"
 }
