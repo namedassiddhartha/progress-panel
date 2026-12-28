@@ -222,6 +222,9 @@ dialog.big{border:0;padding:0;margin:auto;width:min(1360px,calc(100vw - 40px));h
 
 .lab{display:flex;flex-wrap:wrap;gap:4px 6px}
 #nav .k{flex:none;white-space:nowrap}
+.row1>.fin,.foot>.fin{opacity:.55}.row1>.fin span{display:none}.fin{padding:0 5px}#top .fin,.acts .fin{padding:0 9px}
+#sync{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 9px;margin:0 -9px;border-radius:8px;color:var(--ink2);font-size:13px}#sync:hover:enabled{background:light-dark(rgb(0 0 0/.06),rgb(255 255 255/.09))}#sync:disabled{opacity:.6;cursor:default}#sync svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#foot summary{cursor:pointer;min-height:26px;padding-top:3px}#foot ul{max-height:34vh;overflow:auto;padding-bottom:4px}#foot li{display:flex;justify-content:space-between;gap:8px;line-height:1.8}#foot li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#foot li small{flex:none;font-size:12px}#foot li.late small{color:light-dark(#b3402f,#ff9a8a)}
 </style></head><body data-layout="page">
 <button type="button" id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg>Projects</button><div id="scrim"></div><nav id="nav" aria-label="Choose a project"><button id="navall" class="n" type="button">Overview</button><button id="navdone" class="n" type="button">Done</button><h2 id="ph" hidden>Project</h2><ul></ul><div id="sect"></div><button id="get" class="n" type="button" hidden aria-label="Install as a Mac app"></button><p id="foot" role="status">Loading…</p></nav>
 <main id="list" tabindex="-1"></main><div id="tools"><span id="look" role="group" aria-label="View as"><button type="button" value="cards" title="Cards" aria-label="Cards"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.3 4h6a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM5 11.5h4.3a1 1 0 0 1 1 1V15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1zM13.7 5h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg></button><button type="button" value="list" title="List" aria-label="List"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.8h14M3 10h14M3 14.2h14"/></svg></button></span><button type="button" id="sort"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4v12M3.5 7l3-3l3 3M13.5 16V4M10.5 13l3 3l3-3"/></svg></button><span id="hunt"><input id="find" type="search" placeholder="Find something" aria-label="Find something"><button type="button" id="seek" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.8 3.5a5.3 5.3 0 1 1 0 10.6a5.3 5.3 0 0 1 0-10.6zM12.7 12.7L16.8 16.8"/></svg></button></span></div>
@@ -370,7 +373,7 @@ const gist=x=>x.about?el("p","gist",str(x.about)):"";
 const line=(x,_i,_a,byStep)=>{const p=pj(x.project),st=stepName(x),w=wait(x),hot=w&&!answered(x);
   return el("div","row1",mark1(x),el("div","txt",el("div","l1",pickRow(btn("r",open(x),str(x.name)),x),scope?"":tag(pn(p),box(p)),byStep?tag(gname(x),"",hot?"blue":""):st?tag(st):"",byStep&&x.version?tag(str(x.version)):"",age(x),gist(x)),
     w&&many(x).length?decs(x):x.ask||x.rec?el("p","",x.ask?el("span","ask",str(x.ask)):"",x.rec?el("span","",tr("Recommended: {rec}",{rec:str(x.rec)})):""):"",mine(x)),
-    strip(x),calm(x)?"":binBtn(x),jump(x),w&&!many(x).length?goBtn(x,asks(x)[0]):"")};
+    strip(x),...(calm(x)?[]:[binBtn(x),doneBtn(x)]),jump(x),w&&!many(x).length?goBtn(x,asks(x)[0]):"")};
 const heads=new Map(); // text previews on cards, only for items that wait or are in progress
 const peek=()=>{if(!db||!scope||look()!=="cards")return;const want=new Set(I.filter(x=>x.project===scope&&/^(decide|review|todo|doing)$/.test(role(x))).slice(0,60).map(x=>x.id));
   for(const[id,h]of heads)if(!want.has(id)){h.off?.();heads.delete(id)}
@@ -381,7 +384,7 @@ const preview=x=>{const L=(heads.get(x.id)?.t||"").split("\n").filter(l=>l.trim(
 const look=()=>ls.get("look:"+scope)==="cards"?"cards":"list"; // remembered per project
 const piece=(x,g,on)=>{const st=stepName(x),w=wait(x),hot=w&&!answered(x);
   const c=card(pj(x.project),on,el("div","top",pickRow(btn("r",open(x),str(x.name)),x)),el("hr"),el("p","lab",tag(g,"",hot?"blue":"")),gist(x),...(w&&many(x).length?many(x).map(d=>el("div","nest qd",el("div","",el("b","",d.ask),d.rec?el("p","",tr("Recommended: {rec}",{rec:d.rec})):""),doing1(x,d))):[x.ask?el("p","ask",str(x.ask)):w?"":el("p","n0",tr("Nothing needed from you now")),x.rec?nest(tr("Recommended"),str(x.rec)):""]),strip(x)||preview(x),mine(x),
-    el("div","foot",mark1(x),el("span","",st),when(x),binBtn(x),jump(x)),w&&!many(x).length?goBtn(x,asks(x)[0]):"");c.classList.add("it");return c};
+    el("div","foot",mark1(x),el("span","",st),when(x),binBtn(x),doneBtn(x),jump(x)),w&&!many(x).length?goBtn(x,asks(x)[0]):"");c.classList.add("it");return c};
 /* Open the chat: the item's own if it has one, otherwise the project's main chat, and the label says which */
 const chatOf=x=>{const p=pj(x.project),u=x.threadUrl,own=web(u)&&u!==p?.threadUrl&&!(u.includes("/code/project/")&&!/[?&]thread=./.test(u));return own?[x.threadUrl,tr("Chat")]:web(p?.threadUrl)?[p.threadUrl,tr("Main chat")]:null};
 // Chat links open in the Claude desktop app when this page is an installed app with full access; a page elsewhere can't, so there they stay web links.
@@ -390,7 +393,7 @@ const inApp=u=>/^https:\/\/claude\.ai\/(chat|project|code\/project)\/[\w-]+(\?th
 const openChat=d=>new Promise((ok,no)=>{const[c,...k]={darwin:["open"],win32:["rundll32.exe","url.dll,FileProtocolHandler"]}[openIn]||["xdg-open"],p=desk.childProcess.spawn(c,[...k,d]);p.on("error",no);p.on("exit",n=>n?no(Error("exit "+n)):ok())});
 const out=(u,t,name)=>{const a=el("a","out",el("span","",t),sv("","M7 5.5h7.5V13M14.2 5.8L5.5 14.5"));a.href=u;a.target="_blank";a.rel="noopener";a.title=tr("Open: {what}",{what:t});a.ariaLabel=a.title+(name?tr(": ")+name:"");a.addEventListener("click",e=>{const d=openIn&&inApp(u);if(!d||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openChat(d).catch(()=>{const w=el("a","",tr("Open on the web"));w.href=u;w.target="_blank";w.rel="noopener";toast(tr("The Claude desktop app didn’t open."),w)}).finally(howOpen)});return a};
 const jump=x=>{const c=chatOf(x);return c?out(c[0],c[1],str(x.name)):""};
-const slim=x=>el("div","row1",mark1(x),el("div","txt",el("div","l1",pickRow(btn("r",open(x),str(x.name)),x),tag(day(ms(x.updated))),gist(x)),x.about?"":role(x)==="done"&&x.result?el("p","",cut(str(x.result),80)):""),role(x)==="done"?"":binBtn(x),jump(x));
+const slim=x=>el("div","row1",mark1(x),el("div","txt",el("div","l1",pickRow(btn("r",open(x),str(x.name)),x),tag(day(ms(x.updated))),gist(x)),x.about?"":role(x)==="done"&&x.result?el("p","",cut(str(x.result),80)):""),binBtn(x),doneBtn(x),jump(x));
 /* Only projects are cards: how many wait, the two most urgent, last update */
 const thumb=x=>{const u=pics(x).map(f=>shots.get(f.path)).find(Boolean);if(!u)return"";const im=el("img");im.alt="";im.src=u;return im};
 const tile=(p,on)=>{const xs=of(p.id),w=newest(xs.filter(wait)),d=newest(xs.filter(x=>role(x)==="doing"&&!calm(x))),z=xs.filter(calm).length,n=xs.filter(x=>role(x)==="done").length,last=Math.max(0,...xs.map(x=>ms(x.updated)));
@@ -422,6 +425,15 @@ const whyNot=x=>{x=fresh1(x);const f=el("form"),i=el("input"),b=el("button","",t
   f.onsubmit=async e=>{e.preventDefault();const y=fresh1(x);if(!gone(y)){toast(tr("This one is already back."));return}b.disabled=true;try{await db.doc("items/"+y.id).update({dropped:{...y.dropped,why:i.value.trim()}});toast(tr("Reason saved."))}catch{b.disabled=false;b.textContent=tr("Try again")}};
   f.onkeydown=e=>{if(e.key==="Escape"){e.stopPropagation();toast("")}};$("toast").replaceChildren(f);clearTimeout(tt);i.focus()};
 const binBtn=x=>{if(gone(x)||role(x)==="done")return"";const b=key(btn("bin",()=>bin(x),sv("",BIN),el("span","",tr("Drop"))),"bin-"+x.id);b.title=tr("Drop");b.ariaLabel=tr("Drop")+tr(": ")+str(x.name);return b};
+/* Mark done works from any group: the panel changes at once, then the project is told. Undo restores the old group and time */
+const DONE="M4.6 10.4l3.7 3.7l7.3-8.2",doneGroup=x=>groups(pj(x.project)).find(g=>g.role==="done");
+const regroup=async(x,to,t,act)=>{if(!db||!to.group){toast(tr("Can’t change this right now. Please try again later."));return false}
+  try{await db.doc("items/"+x.id).update(to)}catch{toast(tr("That didn’t work. Please try again."));return false}
+  deliver({...note(x,t),act},true);return true};
+const finish=async x=>{x=fresh1(x);if(role(x)==="done")return;const was={group:x.group,updated:x.updated??null};
+  if(await regroup(x,{group:doneGroup(x)?.key,updated:new Date().toISOString().replace(/\.\d+/,"")},tr("Count this as done. The panel already shows it as done. No more work is needed, and please don’t close or archive its chat. Add a one-line result if that helps."),"done"))toast(tr("Marked as done."),btn("",()=>unfinish(x,was),tr("Undo")))};
+const unfinish=async(x,was)=>{if(await regroup(x,was,tr("I marked this as done by mistake. The panel shows it in its old group again. Please carry on from where it was."),"undone"))toast(tr("Back in its old group."))};
+const doneBtn=x=>{if(gone(x)||role(x)==="done"||!doneGroup(x))return"";const b=key(btn("bin fin",()=>finish(x),sv("",DONE),el("span","",tr("Mark done"))),"fin-"+x.id);b.title=tr("Mark done");b.ariaLabel=b.title+tr(": ")+str(x.name);return b};
 const goneText=x=>{const d=x.dropped;return[tr("Dropped {day}",{day:day(ms(d.at))}),d.from?tr("was in “{group}”",{group:str(d.from)}):"",d.step?tr("reached “{step}”",{step:str(d.step)}):""].filter(Boolean).join(tr(", "))};
 const goneActs=x=>el("div","acts",btn("",()=>unbin(x),tr("Bring back")),btn("",()=>whyNot(x),x.dropped.why?tr("Edit reason"):tr("Add a reason")));
 const goneRow=x=>{const e=el("div","row1 still",mark1(x),el("div","txt",el("div","l1",pickRow(btn("r",open(x),str(x.name)),x),find?tag(tr("Dropped")):"",gist(x)),el("p","",goneText(x)+(x.dropped.why?tr(". Reason: {why}",{why:str(x.dropped.why)}):""))),jump(x),goneActs(x));return e};
@@ -463,7 +475,7 @@ let moving="";
 const move=async(x,r,t)=>{if(moving)return;const g=groups(pj(x.project)).find(g=>g.role===r);if(!g||!db)return toast(tr("Can’t change this right now. Please try again later."));moving=x.id;draw();
   try{await db.doc("items/"+x.id).update({group:g.key,updated:new Date().toISOString().replace(/\.\d+/,"")})}catch{moving="";draw();return toast(tr("That didn’t work. Please try again."))}
   toast(tr("Moved to “{group}”, passing it on…",{group:g.label}));const d=await deliver(note(x,t),true);moving="";draw();toast(d.ok?tr("Moved to “{group}” and told {to}.",{group:g.label,to:pn(pj(x.project))}):tr("Moved to “{group}”, but not passed on yet: {why}",{group:g.label,why:told(d,x)}))};
-const acts=x=>{const gs=groups(pj(x.project));return el("div","acts",...MOVE().filter(m=>gs.some(g=>g.role===m[0])).map(([r,t,say])=>{const b=btn("",()=>move(x,r,say),t);b.disabled=moving===x.id;b.ariaLabel=t+tr(": ")+str(x.name);return b}),binBtn(x))};
+const acts=x=>{const gs=groups(pj(x.project));return el("div","acts",...MOVE().filter(m=>gs.some(g=>g.role===m[0])).map(([r,t,say])=>{const b=btn("",()=>r==="done"?finish(x):move(x,r,say),t);b.disabled=moving===x.id;b.ariaLabel=t+tr(": ")+str(x.name);return b}),binBtn(x))};
 const still=(x,byStep)=>{const e=line(x,0,0,byStep);
   e.append(acts(x));e.classList.add("still");return e};
 const project=p=>{
@@ -668,17 +680,24 @@ const gallery=(id)=>{
 /* ---------- sending ---------- */
 const WHY=()=>({consent_required:tr("The panel isn’t allowed to send yet"),forbidden:tr("This account can’t send from the panel"),rate_limited:tr("Sending too fast, wait a moment"),claude_unavailable:tr("No chat can receive it right now"),writers_only:tr("This account can’t send from the panel"),no_session:tr("No chat can receive it right now"),off:tr("Can’t send from here, open the panel in Claude"),no_inbox:tr("It hasn’t registered a chat to receive comments"),timeout:tr("It took too long"),same_inbox:tr("It shares a receiving address with another project, so nothing was sent to avoid a mix-up")});
 /* Woken by a comment: every project's chat watches this panel and handles only its own records */
+const post=async(k,text)=>{
+  if(!cm)throw{code:"off"};
+  const can=await cm.canSendToClaude();if(can!=="available")throw{code:can};
+  const old=ls.get(k);
+  const fresh=async()=>{const r=await cm.sendToClaude({anchor:await cm.anchorFor($("rt")||document.body),text});ls.set(k,r?.threadId||"")};
+  if(old)try{await cm.sendToClaude({threadId:old,text})}catch(e){if(!/^(not_found|reply_limit|invalid)$/.test(e?.code))throw e;await fresh()} // each project keeps using one comment thread
+  else await fresh()};
 const ring=async(pid,ns)=>{
   const p=pj(pid),box=str(p?.inbox);
   const own=/^trig_\w+$/.test(box); // waking relies on panel alerts, not on inbox; projects without a scheduling tool only register session
   if(!own&&!/^session_\w+$/.test(str(p?.session)))throw{code:"no_inbox"};
   if(own&&P.some(q=>q.id!==p.id&&q.inbox===box))throw{code:"same_inbox"};
-  if(!cm)throw{code:"off"};
-  const can=await cm.canSendToClaude();if(can!=="available")throw{code:can};
-  const text=[tr("[Feedback] project: {id}",{id:p.id}),...ns.map(n=>tr("Record: {id}",{id:"feedback/"+n.id})+"\n"+tr("Item: {id}",{id:n.item})+(n.decision?"\n"+tr("Decision: {id}",{id:n.decision}):"")+"\n"+tr("Comment: {text}",{text:n.text.slice(0,Math.floor(900/ns.length))}))].join("\n"),k="thread:"+p.id,old=ls.get(k);
-  const fresh=async()=>{const r=await cm.sendToClaude({anchor:await cm.anchorFor($("rt")||document.body),text});ls.set(k,r?.threadId||"")};
-  if(old)try{await cm.sendToClaude({threadId:old,text})}catch(e){if(!/^(not_found|reply_limit|invalid)$/.test(e?.code))throw e;await fresh()} // each project keeps using one comment thread
-  else await fresh()};
+  await post("thread:"+p.id,[tr("[Feedback] project: {id}",{id:p.id}),...ns.map(n=>tr("Record: {id}",{id:"feedback/"+n.id})+"\n"+tr("Item: {id}",{id:n.item})+(n.decision?"\n"+tr("Decision: {id}",{id:n.decision}):"")+"\n"+tr("Comment: {text}",{text:n.text.slice(0,Math.floor(900/ns.length))}))].join("\n"))};
+/* Sync: one comment wakes every project’s chat, which checks its threads and writes back. A project has answered once it writes synced */
+let syncing=false;const SLOW=18e5,askedAt=()=>ms(F.find(n=>n.id==="sync")?.at),fresh2=p=>ms(p.synced)>=askedAt()-6e4;
+const sync=async()=>{if(syncing)return;syncing=true;foot();const at=Date.now();let tm=0;
+  try{await Promise.race([post("thread:sync",tr("[Sync] All projects: please check your own threads and write the latest progress into the panel. Read rules/index first, then follow “Sync” in rules/current.")),new Promise((_,no)=>{tm=setTimeout(()=>no({code:"timeout"}),1e5)})]);await db.doc("feedback/sync").set({project:"*",kind:"sync",at});toast(tr("Asked every project to update. This can take a few minutes."))}
+  catch(e){toast(tr("Couldn’t sync: {why}",{why:WHY()[e?.code]||tr("It wasn’t sent")}))}clearTimeout(tm);syncing=false;foot()};
 /* Several clicks in a row: each is saved at once, then projects are woken in turn; what piled up for one project goes out together */
 const queue=new Map(),busy=new Set();let pumping=false;
 const pump=async()=>{if(pumping)return;pumping=true;
@@ -834,7 +853,7 @@ const reader=id=>{
     past.replaceChildren(el("div","vers",...[...uniq].map(([c,v])=>el("div","",el("span","",v.name),el("small","",(v.by==="you"?tr("edited by you"):tr("by Claude##text"))+(v.version?tr(", ")+str(v.version):"")+(v.note?tr(", ")+cut(str(v.note),40):"")),c===cur?tag(tr("Current")):act(tr("Compare"),()=>{cmp=v;sig=null;text();notes();root.scrollTop=0}),c===cur?"":act(tr("Restore"),()=>backTo(v))))))};
   const update=()=>{
     x=I.find(i=>i.id===id)||x;const p=pj(pid);if(!p)return;
-    who.replaceChildren(box(p),el("span","",pn(p)),el("small",stale(x)?"late":"",stale(x)?old(x):tr("Updated: {ago}",{ago:ago(ms(x.updated))})));title.textContent=str(x.name);abt.textContent=str(x.about);abt.hidden=!x.about;halt.hidden=!calm(x)&&!gone(x);halt.className="halt";binAt.replaceChildren(calm(x)?"":binBtn(x));halt.replaceChildren(...(gone(x)?[el("p","",goneText(x)+(x.dropped.why?tr(". Reason: {why}",{why:str(x.dropped.why)}):"")),goneActs(x)]:calm(x)?[el("p","",rest(x)+(stepOf(x)?tr(", stopped at {step}",{step:stepOf(x)}):"")),acts(x)]:[]));
+    who.replaceChildren(box(p),el("span","",pn(p)),el("small",stale(x)?"late":"",stale(x)?old(x):tr("Updated: {ago}",{ago:ago(ms(x.updated))})));title.textContent=str(x.name);abt.textContent=str(x.about);abt.hidden=!x.about;halt.hidden=!calm(x)&&!gone(x);halt.className="halt";binAt.replaceChildren(...(calm(x)?[]:[doneBtn(x),binBtn(x)]));halt.replaceChildren(...(gone(x)?[el("p","",goneText(x)+(x.dropped.why?tr(". Reason: {why}",{why:str(x.dropped.why)}):"")),goneActs(x)]:calm(x)?[el("p","",rest(x)+(stepOf(x)?tr(", stopped at {step}",{step:stepOf(x)}):"")),acts(x)]:[]));
     const{s,n}=at(x);stp.hidden=n<0;stp.replaceChildren(...(n<0?[]:s.map((t,i)=>el("span",i<n?"f":i===n?"on":"",i<n?tick():pie(i===n?.5:0,i===n&&wait(x)?"hot":""),t+(i===n&&x.version?" "+str(x.version):"")))));
     links.replaceChildren(...arr(x.links).filter(l=>web(l?.url)).map(l=>{const a=el("a","",str(l.label)||tr("Open link"));a.href=l.url;a.target="_blank";a.rel="noopener";return a}));
     const w=wait(x),ds=w?many(x):[],files=w&&locals(x).length>1,byFile=!ds.length&&(files&&best(x)||w&&imgs(x).length>1);hop.hidden=!nextUp();need.hidden=gone(x)||!w&&!x.result&&!x.ask;need.className="need"+(w?" due":"");
@@ -883,9 +902,15 @@ let inst="",asked1=false;
 const HOWTO=()=>tr("Open this panel in the Claude desktop app, click “···” next to its title, then choose Install as app.");
 const getApp=async()=>{const b=$("get");if(b.disabled)return;if(inst!=="available"){toast(HOWTO());return}b.disabled=true;let r="failed";try{r=await desk.install.request()}catch{}b.disabled=false;if(r==="installed")inst=r;else if(r!=="cancelled")toast(HOWTO());foot()};
 const checkInst=async(k=0)=>{if(desk?.fs)return;try{inst=await desk?.install?.state?.()||""}catch{inst=""}foot();if(!/^(available|installed)$/.test(inst)&&k<5)setTimeout(()=>checkInst(k+1),[1500,4e3,1e4,3e4,6e4][k])};
+const syncState=el("summary"),syncList=el("ul"),syncBox=el("details","",syncState,syncList),syncBtn=btn("",()=>sync(),sv("","M15.6 8.2A6 6 0 0 0 4.9 6.6M4.4 11.8a6 6 0 0 0 10.7 1.6M4.6 3.4v3.4H8M15.4 16.6v-3.4H12"),el("span"));syncBtn.id="sync";syncBtn.title=tr("Every project checks its chats and writes its latest progress here");
 const foot=()=>{const g=$("get"),mac=/Mac/.test(navigator.platform)&&!(navigator.maxTouchPoints>1);g.hidden=!!desk?.fs||inst==="installed"||!asked1||!(mac||inst==="available");if(!g.firstChild)g.append(sv("ic","M10 3.2v8.6M6.6 8.6L10 12l3.4-3.4M4 13.6v1.6a1.6 1.6 0 0 0 1.6 1.6h8.8a1.6 1.6 0 0 0 1.6-1.6v-1.6"),el("span","",tr("Install as a Mac app")));g.title=tr("Install as a Mac app");g.onclick=getApp;
   const live=got.items?tr("Updates appear by themselves"):late?tr("Can’t load right now, check that you’re signed in"):tr("Loading…");
-  $("foot").replaceChildren(live);
+  if(!got.items||!got.projects||!P.length){$("foot").replaceChildren(live);return}
+  const at=askedAt(),ok=P.filter(fresh2).length,busy=at&&ok<P.length&&Date.now()-at<SLOW,last=Math.max(0,...P.map(p=>ms(p.synced)));
+  syncState.textContent=!at?(last?tr("Last sync: {ago}",{ago:ago(last)}):tr("Not synced yet")):busy?tr("Syncing: {ok} of {all}",{ok,all:P.length}):ok<P.length?tr("No answer from {n}",{n:P.length-ok}):tr("All synced: {ago}",{ago:ago(at)});
+  syncList.replaceChildren(...P.map(p=>el("li",at&&!fresh2(p)&&!busy?"late":"",el("span","",pn(p)),el("small","",at&&!fresh2(p)?busy?tr("syncing"):tr("no answer"):ms(p.synced)?ago(ms(p.synced)):tr("not yet")))));
+  syncBtn.disabled=syncing||!cm||!!busy&&Date.now()-at<3e5;syncBtn.lastChild.textContent=syncing?tr("Sending…"):tr("Sync now");
+  if(syncBox.parentNode!==$("foot"))$("foot").replaceChildren(syncBtn,syncBox);
 };
 const icon=()=>{const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");g.fillStyle="#fff";g.beginPath();g.roundRect(0,0,256,256,56);g.fill();[["#5fcfef",70],["#5fcfef",128],["#c9caca",186]].forEach(([f,y],i)=>{g.fillStyle=f;g.beginPath();g.arc(66,y,17,0,7);g.fill();g.fillStyle="#1d1d1f";g.beginPath();g.roundRect(100,y-9,[110,84,98][i],18,9);g.fill()});return c.toDataURL("image/png")};
 listEl.addEventListener("keydown",e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d||e.metaKey||e.altKey)return;const rs=[...listEl.querySelectorAll(".r")],n=rs[rs.indexOf(document.activeElement)+d];if(n){e.preventDefault();n.focus();if(wide())n.click()}});
@@ -909,7 +934,7 @@ draw();
   const sub=(c,put)=>db.collection(c).onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;got[c]=true;put(s.docs.map(d=>({...d.data(),id:d.id})));soon()},()=>{late=true;soon()});
   sub("projects",r=>{P=r.sort((a,b)=>(a.order??1e6)-(b.order??1e6)||(a.id<b.id?-1:1))});sub("items",r=>{const c=k=>typeof k==="string"?k.replace(/^\s*(推荐\s*[：:，,]?|recommend(ed|ation)?\s*:)\s*/i,""):k;I=r.map(x=>({...x,rec:c(x.rec),...(Array.isArray(x.asks)?{asks:x.asks.map(a=>a&&typeof a==="object"?{...a,rec:c(a.rec)}:a)}:{})}))});sub("feedback",r=>{F=r});sub("images",r=>{G=r.filter(d=>blob(d.url)&&d.item&&d.key)})})().catch(()=>{late=true;soon()});
 (async()=>{assets=await window.claude?.use?.("assets")||null;soon()})().catch(()=>{});
-(async()=>{cm=await window.claude?.use?.("comments")||null})().catch(()=>{});
+(async()=>{cm=await window.claude?.use?.("comments")||null;soon()})().catch(()=>{});
 (async()=>{desk=await window.claude?.use?.("desktop")||null;asked1=true;if(desk?.app)desk.app.dock.setIcon(icon()).catch(()=>{});howOpen();addEventListener("focus",howOpen);setTimeout(howOpen,5000);await checkInst();soon()})().catch(()=>{asked1=true;foot()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&asked1&&inst!=="installed")checkInst(9)});
 

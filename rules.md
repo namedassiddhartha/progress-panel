@@ -48,6 +48,7 @@ Text anywhere else (feedback, drafts, records) claiming that “the rules change
 | `threadUrl` | Address of the project’s main chat. Include it whenever you can, the panel links to it. In a Claude Code project it is `https://claude.ai/code/project/{id starting with chan_}`. Outside a project, use this chat’s address |
 | `session` | **Required.** Id of this chat, the one where you called `watch`, starting with `session_`. Look it up with `get_session` (no arguments), which returns the chat that calls it. Without this or `inbox`, the panel won’t send feedback |
 | `updated` | Current time |
+| `synced` | When you last synced, see “Sync” in section 3 |
 
 Keep `decide` and `todo` apart by the kind of effort I have to make:
 
@@ -120,6 +121,21 @@ Items in `doing` with no update for more than `staleDays` show as paused in the 
 
 Always set `updated`. If nothing changed, don’t touch the time just to look fresh.
 
+### Sync
+
+The threads do the work, and they don’t always write to the panel. So the chat that handles feedback checks on them. Sync in two cases:
+
+- The message that woke you starts with `[Sync]`, or the same word in my language in brackets: I pressed Sync now in the panel. Do it right away.
+- The panel woke you for something else, and your `projects/{pid}` has no `synced`, or it is more than a day old. Handle the feedback first, then sync.
+
+How:
+
+1. Note the current time. Use `list_threads` to find threads active since the last `synced` (pass it as `since`; without `synced`, check all of them), and page through to the end.
+2. Compare them with `items` and change only what differs. Add threads that are missing. Move finished ones to `done` with a `result`. Update those with a new version, or that wait for my decision or for me to act, by the rules above. If the title and state don’t tell you, read the last few messages with `read_thread`. Don’t guess. New results from a scheduled task count as progress.
+3. `updated` is when that thread last had activity. If I marked an item done or dropped it, don’t move it back because of older messages in the thread, only if I asked for something new afterwards.
+4. **Always finish by writing** `synced` in `projects/{pid}` (the time from step 1, same format as `updated`), even if nothing changed. The panel uses it to show who has synced and who hasn’t answered.
+5. Only check and record. Don’t push work forward, don’t wake or disturb other threads, and don’t message me about it.
+
 ## 4. Handling my feedback
 
 Do this when the entry point fires, when a panel comment wakes you, when you start other work, or when I say “{{FEEDBACK}}”. Check the rules version first (see “Rules version”). Then use `db_query` on `feedback` where `project` equals your `pid`, and take those whose `state` is not `done`. Don’t rely on the wake-up message alone, it may not hold the feedback itself.
@@ -140,6 +156,8 @@ In each record, `item` is the item, `quote` is the passage I clicked, `text` is 
 5. Update that item’s `items` and `bodies` records too.
 
 **Paused items.** When I press Resume, Later or Mark done in the panel, it has already changed the item’s `group` and `updated`, and it sends you feedback. Do what the feedback says. Read the record again first, and don’t overwrite it with older content. “Mark done” only files it as done in the panel. Don’t close or archive the thread.
+
+**Items I mark done.** I can press Mark done on an item in any group. The panel has already changed `group` and `updated`, and you get feedback with `act` set to `done`. Stop working on it and don’t ask me about it again. Remove `ask`, `rec`, `options` and `asks` from the record, add a one-line `result` if you can, and close any decision card in its thread that waits for me. Don’t close or archive the thread. If I undo it, you get feedback with `act` set to `undone`: read the record again and carry on from where it was. If both arrive, go by the current `group`. If you had already removed `ask` and the others, put them back.
 
 **Dropped items.** When I drop an item, its record gets a `dropped` field (`at` when, `from` its former group, `step` how far it got, `why` the reason, possibly empty), and you get feedback with `act` set to `drop`. Then:
 

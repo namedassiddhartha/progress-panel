@@ -36,6 +36,8 @@ If you only ask Claude a question now and then, you don’t need this.
 - **Read and revise in the panel.** Full text on the left, a chat with that project’s Claude on the right. Say “shorten the second paragraph”, and the change is highlighted when it’s done. You can go back to any earlier version.
 - **Look at images and pick covers.** See them side by side, and click a spot to say what should change there.
 - **Nothing gets lost when work stops.** Items without updates move to Paused. Dropped items keep a record, and you can bring them back.
+- **Mark anything done yourself.** One click in any group, with undo. That project’s Claude is told to stop.
+- **Sync now.** One click asks every project to check its chats and write its latest progress. The panel shows who has answered and who hasn’t.
 - **Every item links back to its own chat.**
 - Works in dark mode and narrow windows, and can be installed as a desktop app.
 - **In your language.** The panel is in English. If you use another language, Claude translates it while installing.
@@ -86,7 +88,7 @@ Don’t share your installed panel. Anyone who can open it can read everything i
 
 - **Projects don’t always connect by themselves.** With the skill installed, Claude may connect a new project when it starts working there, or it may not. If it doesn’t, say “Connect to the progress panel”.
 - **Each project turns on its own alerts.** If one hasn’t, your comments are saved but nobody answers, and the panel tells you so.
-- **Each project’s Claude writes its own progress.** If it forgets, the panel is out of date. Say “Update the panel” in that project.
+- **Each project’s Claude writes its own progress.** If it forgets, the panel is out of date. Press Sync now. If a project doesn’t answer, say “Update the panel” there. Each sync wakes every project’s Claude, so it uses some of your Claude usage.
 - **In the installed desktop app,** sending comments hasn’t been fully tested. If it doesn’t work, open the panel in your browser or in Claude.
 - It relies on Claude’s artifact features, which may change.
 

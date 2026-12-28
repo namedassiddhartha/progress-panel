@@ -155,3 +155,6 @@ dialog.big{border:0;padding:0;margin:auto;width:min(1360px,calc(100vw - 40px));h
 
 .lab{display:flex;flex-wrap:wrap;gap:4px 6px}
 #nav .k{flex:none;white-space:nowrap}
+.row1>.fin,.foot>.fin{opacity:.55}.row1>.fin span{display:none}.fin{padding:0 5px}#top .fin,.acts .fin{padding:0 9px}
+#sync{display:flex;align-items:center;gap:8px;min-height:32px;padding:0 9px;margin:0 -9px;border-radius:8px;color:var(--ink2);font-size:13px}#sync:hover:enabled{background:light-dark(rgb(0 0 0/.06),rgb(255 255 255/.09))}#sync:disabled{opacity:.6;cursor:default}#sync svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#foot summary{cursor:pointer;min-height:26px;padding-top:3px}#foot ul{max-height:34vh;overflow:auto;padding-bottom:4px}#foot li{display:flex;justify-content:space-between;gap:8px;line-height:1.8}#foot li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#foot li small{flex:none;font-size:12px}#foot li.late small{color:light-dark(#b3402f,#ff9a8a)}
