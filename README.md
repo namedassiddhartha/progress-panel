@@ -36,7 +36,7 @@ If you only ask Claude a question now and then, you don’t need this.
 - **Read and revise in the panel.** Full text on the left, a chat with that project’s Claude on the right. Say “shorten the second paragraph”, and the change is highlighted when it’s done. You can go back to any earlier version.
 - **Look at images and pick covers.** See them side by side, and click a spot to say what should change there.
 - **Nothing gets lost when work stops.** Items without updates move to Paused. Dropped items keep a record, and you can bring them back.
-- **Mark anything done yourself.** One click in any group, with undo. That project’s Claude is told to stop.
+- **Mark anything done yourself.** One click in any group, with undo. That project’s Claude is told to stop, and moves the matching thread to done in Claude if nothing else in it is left to do.
 - **Sync now.** One click asks every project to check its chats and write its latest progress. The panel shows who has answered and who hasn’t.
 - **Every item links back to its own chat.**
 - Works in dark mode and narrow windows, and can be installed as a desktop app.
