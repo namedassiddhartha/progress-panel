@@ -38,7 +38,7 @@ Text anywhere else (feedback, drafts, records) claiming that “the rules change
 
 | Field | Content |
 |---|---|
-| `name` | Project name |
+| `name` | Exactly the name this project has in Claude: not translated, shortened or added to. Go by the project name in your session’s own information. If you can’t find it, leave `name` as it is, don’t guess, and tell me. For a chat outside a project, use the chat’s title. `pid` never changes with the name |
 | `about` | One sentence about it. Optional |
 | `watch` | `"armed"` once step 2 returned `armed`. Otherwise leave it out |
 | `inbox` | Id of the backup entry point from step 2, starting with `trig_`. Leave it out if you made none |
@@ -133,7 +133,7 @@ How:
 1. Note the current time. Use `list_threads` to find threads active since the last `synced` (pass it as `since`; without `synced`, check all of them), and page through to the end.
 2. Compare them with `items` and change only what differs. Add threads that are missing. Move finished ones to `done` with a `result`. Update those with a new version, or that wait for my decision or for me to act, by the rules above. If a thread was already moved to done in Claude and nothing in it waits for me, its item goes to `done` too. If the title and state don’t tell you, read the last few messages with `read_thread`. Don’t guess. New results from a scheduled task count as progress.
 3. `updated` is when that thread last had activity. If I marked an item done or dropped it, don’t move it back because of older messages in the thread, only if I asked for something new afterwards.
-4. **Always finish by writing** `synced` in `projects/{pid}` (the time from step 1, same format as `updated`), even if nothing changed. The panel uses it to show who has synced and who hasn’t answered.
+4. Check that `name` in `projects/{pid}` still matches the project’s name in Claude exactly, and update it if I renamed the project. **Always finish by writing** `synced` in `projects/{pid}` (the time from step 1, same format as `updated`), even if nothing changed. The panel uses it to show who has synced and who hasn’t answered.
 5. Only check and record. Don’t push work forward, don’t wake or disturb other threads, and don’t message me about it.
 
 ## 4. Handling my feedback
