@@ -347,7 +347,6 @@
  "Permissions": "去允许",
  "Full access isn’t available right now, so the desktop app can’t be opened.": "现在拿不到完整权限，没法打开桌面端。",
  "Sent to the Claude desktop app.": "已交给 Claude 桌面端打开。",
- "From here, chats open on the web. The panel’s Mac or Windows app can open them in the Claude desktop app.": "在这里只能打开网页版。装成应用的面板可以用 Claude 桌面端打开。",
  "Add a project": "接入新 project",
  "Copy this prompt and send it in the project you want to add. It registers itself here and brings in the threads it already has.": "复制这段提示词，发到要接入的 project 里。它会自己登记到这里，并把已有的 thread 都同步过来。",
  "Copy prompt": "复制提示词",
@@ -358,5 +357,10 @@
  "No answer, try again": "没有回应，再试一次",
  "Sync this project": "同步这个 project",
  "Asked {name} to update. This can take a few minutes.": "已通知“{name}”更新，可能要几分钟。",
- "[Sync this one] project: {pid}\nRecord: feedback/{id}\nOther projects can ignore this. Read rules/index first, then follow “Sync” in rules/current.": "【只同步这一个】project：{pid}\n记录：feedback/{id}\n别的 project 不用管。先读 rules/index，再照 rules/current 里的“Sync”做。"
+ "[Sync this one] project: {pid}\nRecord: feedback/{id}\nOther projects can ignore this. Read rules/index first, then follow “Sync” in rules/current.": "【只同步这一个】project：{pid}\n记录：feedback/{id}\n别的 project 不用管。先读 rules/index，再照 rules/current 里的“Sync”做。",
+ "Opening the Claude desktop app…": "正在打开 Claude 桌面端…",
+ "Go to the panel’s own app and press “Open chat” there to allow it once.": "请到“总进度面板”应用里点“打开对话”，允许一次。",
+ "Couldn’t reach the panel’s own app. Open it, then try again.": "没连上“总进度面板”应用。先打开它，再点一次。",
+ "Allow full access once, then chats open in the Claude desktop app.": "允许一次“完整权限”，对话就能在桌面端打开。",
+ "Open chat": "打开对话"
 }

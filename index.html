@@ -397,13 +397,27 @@ const chatOf=x=>{const p=pj(x.project),u=x.threadUrl,own=web(u)&&u!==p?.threadUr
 const inApp=u=>/^https:\/\/claude\.ai\/(chat|project|code\/project)\/[\w-]+(\?thread=[\w-]+)?$/.test(u)?u.replace("https:","claude:"):"";
 const openChat=(d,on)=>new Promise((ok,no)=>{const[c,...k]={darwin:["open"],win32:["rundll32.exe","url.dll,FileProtocolHandler"]}[on]||["xdg-open"],p=desk.childProcess.spawn(c,[...k,d]);p.on("error",no);p.on("exit",n=>n?no(Error("exit "+n)):ok())});
 /* In the installed app a chat link never falls back to the web silently: it opens the desktop app, or says why not and offers the web link */
-const webLink=u=>{const w=el("a","",tr("Open on the web"));w.href=u;w.target="_blank";w.rel="noopener";return w};
-const openHere=async(d,u)=>{const st=()=>desk.permissions.state("full-access").catch(()=>"unavailable");let s=await st();if(s==="unavailable"){await new Promise(r=>setTimeout(r,1200));s=await st()}
+const webLink=u=>{const w=el("a","",tr("Open on the web"));w.href=u;w.target="_blank";w.rel="noopener";w.dataset.web="1";return w};
+/* Right after a start or an update the permission is not known for a few seconds, so wait for it */
+const permit=async slow=>{for(let k=0;;k++){const s=await desk.permissions.state("full-access").catch(()=>"unavailable");if(s!=="unavailable"||k>7)return s;if(!k)slow?.();await new Promise(r=>setTimeout(r,1000))}};
+const openHere=async(d,u)=>{const s=await permit(()=>toast(tr("Opening the Claude desktop app…"),webLink(u)));
   if(s==="denied")return toast(tr("To open the Claude desktop app, this panel needs full access."),btn("",()=>desk.permissions.manage().catch(()=>{}),tr("Permissions")),webLink(u));
   if(s==="unavailable")return toast(tr("Full access isn’t available right now, so the desktop app can’t be opened."),webLink(u));
   try{await openChat(d,await desk.os.platform());toast(tr("Sent to the Claude desktop app."),webLink(u))}catch(e){toast(tr("The Claude desktop app didn’t open.")+" "+cut(str(e?.message),80),webLink(u))}};
-let hinted=false;const hint=()=>{if(hinted)return;hinted=true;toast(tr("From here, chats open on the web. The panel’s Mac or Windows app can open them in the Claude desktop app."))};
-const out=(u,t,name)=>{const a=el("a","out",el("span","",t),sv("","M7 5.5h7.5V13M14.2 5.8L5.5 14.5"));a.href=u;a.target="_blank";a.rel="noopener";a.title=tr("Open: {what}",{what:t});a.ariaLabel=a.title+(name?tr(": ")+name:"");a.addEventListener("click",e=>{const d=inApp(u);if(!d||e.metaKey||e.ctrlKey||e.shiftKey)return;if(disk()){e.preventDefault();openHere(d,u)}else if(!desk?.fs&&$("claude-artifacts-manifest"))hint()});return a};
+/* In a browser or inside Claude the panel can’t open the desktop app itself, so it asks the installed one: it writes a request, the installed app opens the chat and answers */
+const ASK="seen/open-chat",within=(p,t)=>Promise.race([p,new Promise(r=>setTimeout(r,t))]);let deskUp;const deskSet=new Promise(r=>{deskUp=r});
+const openFar=async(d,u)=>{toast(tr("Opening the Claude desktop app…"),webLink(u));let ack="",off,hear;const heard=new Promise(r=>{hear=r}),at=Date.now();
+  if(db)try{const ref=db.doc(ASK);await within(ref.set({url:u,at}),4000);off=ref.onSnapshot(s=>{const v=s.exists?s.data():{};if(v.at===at&&v.ackAt===at){ack=v.ack;hear()}},()=>{});
+    await within(heard,2500);if(!ack&&inst==="installed"&&desk?.install?.open){await desk.install.open().catch(()=>{});await within(heard,12e3)}else if(!ack)await within(heard,2500)}catch{}off?.();
+  toast(ack==="ok"?tr("Sent to the Claude desktop app."):ack?tr("Go to the panel’s own app and press “Open chat” there to allow it once."):tr("Couldn’t reach the panel’s own app. Open it, then try again."),webLink(u))};
+const lendHand=()=>{let last=0;db.doc(ASK).onSnapshot(async s=>{const v=s.exists?s.data():null,u=str(v?.url),d=v&&inApp(u);if(!d||v.ackAt===v.at||v.at===last||Math.abs(Date.now()-v.at)>6e4)return;last=v.at;let ack="ask";
+  if(await permit()==="granted")try{await openChat(d,await desk.os.platform());ack="ok"}catch{}
+  db.doc(ASK).update({ack,ackAt:v.at}).catch(()=>{});if(ack!=="ok"){desk.window?.show?.().catch(()=>{});toast(tr("Allow full access once, then chats open in the Claude desktop app."),btn("",()=>openHere(d,u),tr("Open chat")),webLink(u))}},()=>{})};
+/* Every link to a chat goes through here, wherever it is written. Phones open links as usual */
+const phone=/iPhone|iPad|Android/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1;
+window.addEventListener("click",async e=>{const a=e.target.closest?.("a[href]"),u=a?.href,d=a&&!a.dataset.web&&inApp(u);if(!d||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||phone||!(!!$("claude-artifacts-manifest")))return;
+  e.preventDefault();if(!desk)await within(deskSet,5000);desk?.fs?openHere(d,u):openFar(d,u)},true);
+const out=(u,t,name)=>{const a=el("a","out",el("span","",t),sv("","M7 5.5h7.5V13M14.2 5.8L5.5 14.5"));a.href=u;a.target="_blank";a.rel="noopener";a.title=tr("Open: {what}",{what:t});a.ariaLabel=a.title+(name?tr(": ")+name:"");return a};
 const jump=x=>{const c=chatOf(x);return c?out(c[0],c[1],str(x.name)):""};
 const slim=x=>el("div","row1",mark1(x),el("div","txt",el("div","l1",pickRow(btn("r",open(x),str(x.name)),x),tag(day(ms(x.updated))),gist(x)),x.about?"":role(x)==="done"&&x.result?el("p","",cut(str(x.result),80)):""),binBtn(x),doneBtn(x),jump(x));
 /* Only projects are cards: how many wait, the two most urgent, last update */
@@ -975,12 +989,12 @@ for(const[k,v]of[["--say1",tr("Comment")],["--say2",tr("Comment / edit")],["--op
 draw();
 (async()=>{
   setTimeout(()=>{late=true;if(!got.items)soon()},10000);
-  db=await window.claude?.use?.("db");if(!db){late=true;soon();return}
+  db=await window.claude?.use?.("db");if(!db){late=true;soon();return}deskSet.then(()=>{if(disk())lendHand()}).catch(()=>{});
   const sub=(c,put)=>db.collection(c).onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;got[c]=true;put(s.docs.map(d=>({...d.data(),id:d.id})));soon()},()=>{late=true;soon()});
   sub("projects",r=>{P=r.sort((a,b)=>(a.order??1e6)-(b.order??1e6)||(a.id<b.id?-1:1))});sub("items",r=>{const c=k=>typeof k==="string"?k.replace(/^\s*(推荐\s*[：:，,]?|recommend(ed|ation)?\s*:)\s*/i,""):k;I=r.map(x=>({...x,rec:c(x.rec),...(Array.isArray(x.asks)?{asks:x.asks.map(a=>a&&typeof a==="object"?{...a,rec:c(a.rec)}:a)}:{})}))});sub("feedback",r=>{F=r});sub("images",r=>{G=r.filter(d=>blob(d.url)&&d.item&&d.key)})})().catch(()=>{late=true;soon()});
 (async()=>{assets=await window.claude?.use?.("assets")||null;soon()})().catch(()=>{});
 (async()=>{cm=await window.claude?.use?.("comments")||null;soon()})().catch(()=>{});
-(async()=>{desk=await window.claude?.use?.("desktop")||null;asked1=true;if(desk?.app)desk.app.dock.setIcon(icon()).catch(()=>{});await checkInst();soon()})().catch(()=>{asked1=true;foot()});
+(async()=>{desk=await window.claude?.use?.("desktop")||null;deskUp();asked1=true;if(desk?.app)desk.app.dock.setIcon(icon()).catch(()=>{});await checkInst();soon()})().catch(()=>{deskUp();asked1=true;foot()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&asked1&&inst!=="installed")checkInst(9)});
 
 }</script></body></html>
