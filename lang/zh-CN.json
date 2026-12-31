@@ -353,5 +353,10 @@
  "Copy prompt": "复制提示词",
  "Copied": "已复制",
  "Couldn’t copy. The prompt is selected, press ⌘C or Ctrl+C.": "没能自动复制。提示词已经选中，请按 ⌘C 或 Ctrl+C。",
- "Couldn’t read the panel’s address. Try again later.": "暂时读不到面板的地址，请稍后再试。"
+ "Couldn’t read the panel’s address. Try again later.": "暂时读不到面板的地址，请稍后再试。",
+ "Syncing…": "正在同步…",
+ "No answer, try again": "没有回应，再试一次",
+ "Sync this project": "同步这个 project",
+ "Asked {name} to update. This can take a few minutes.": "已通知“{name}”更新，可能要几分钟。",
+ "[Sync this one] project: {pid}\nRecord: feedback/{id}\nOther projects can ignore this. Read rules/index first, then follow “Sync” in rules/current.": "【只同步这一个】project：{pid}\n记录：feedback/{id}\n别的 project 不用管。先读 rules/index，再照 rules/current 里的“Sync”做。"
 }

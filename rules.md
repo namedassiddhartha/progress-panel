@@ -123,9 +123,10 @@ Always set `updated`. If nothing changed, don’t touch the time just to look fr
 
 ### Sync
 
-The threads do the work, and they don’t always write to the panel. So the chat that handles feedback checks on them. Sync in two cases:
+The threads do the work, and they don’t always write to the panel. So the chat that handles feedback checks on them. Sync in three cases. The wake-up message may come without its text, so check the first two each time the panel wakes you:
 
-- The message that woke you starts with `[Sync]`, or the same word in my language in brackets: I pressed Sync now in the panel. Do it right away.
+- The message starts with `[Sync]`, or the same word in my language in brackets, or `at` in `feedback/sync` (milliseconds) is later than your `synced`: I pressed Sync now, which is for every project. Do it right away.
+- `feedback/sync-{pid}` exists for your `pid` and its `state` is not `done`: I asked only this project to sync. Do it right away. After you have written `synced`, set `state: "done"` on that record, without a `reply`. Ignore the `sync-` records of other projects.
 - The panel woke you for something else, and your `projects/{pid}` has no `synced`, or it is more than a day old. Handle the feedback first, then sync.
 
 How:

@@ -170,7 +170,7 @@ const slim=x=>el("div","row1",mark1(x),el("div","txt",el("div","l1",pickRow(btn(
 /* Only projects are cards: how many wait, the two most urgent, last update */
 const thumb=x=>{const u=pics(x).map(f=>shots.get(f.path)).find(Boolean);if(!u)return"";const im=el("img");im.alt="";im.src=u;return im};
 const tile=(p,on)=>{const xs=of(p.id),w=newest(xs.filter(wait)),d=newest(xs.filter(x=>role(x)==="doing"&&!calm(x))),z=xs.filter(calm).length,n=xs.filter(x=>role(x)==="done").length,last=Math.max(0,...xs.map(x=>ms(x.updated)));
-  return card(p,on,el("div","top",box(p),key(btn("r",()=>go("p-"+p.id),pn(p)),"c-"+p.id)),el("hr"),
+  return card(p,on,el("div","top",box(p),key(btn("r",()=>go("p-"+p.id),pn(p)),"c-"+p.id),syncBit(p,1)),el("hr"),
     el("p","lab",tag(w.length?tr("{n} waiting for you",{n:w.length}):tr("Nothing waiting"),"",w.length?"blue":""),w.some(x=>role(x)==="todo")?tag(tr("{n} for you to do",{n:w.filter(x=>role(x)==="todo").length})):""),...w.slice(0,2).map(x=>nest(str(x.name),many(x).length>1?tr("{n} decisions for you",{n:many(x).length}):asks(x)[0].ask,thumb(x))),w.length>2?el("p","rest",tr("{n} more",{n:w.length-2})):"",
     d.length?el("div","plan",el("b","",tr("In progress")),...d.slice(0,3).map(x=>el("p","",mark1(x),el("span","",str(x.name)))),d.length>3?el("p","rest",tr("{n} more",{n:d.length-3})):""):"",
     el("div","foot",el("span","",[z?tr("{n} paused",{n:z}):"",n?tr("{n} done",{n}):""].filter(Boolean).join(tr(", "))||(xs.length?"":tr("No progress yet"))),el("small","",last?ago(last):""),web(p.threadUrl)?out(p.threadUrl,tr("Main chat"),pn(p)):""))};
@@ -279,7 +279,7 @@ const still=(x,byStep)=>{const e=line(x,0,0,byStep);
   e.append(acts(x));e.classList.add("still");return e};
 const project=p=>{
   const all=of(p.id),bye=byGone(of(p.id,"gone")),live=all.filter(x=>role(x)!=="done"),body=[el("h1","",pn(p)),p.about?el("p","about",str(p.about)):""];
-  if(web(p.threadUrl))body.push(el("p","about",out(p.threadUrl,tr("Main chat"),pn(p))));
+  body.push(el("p","about also",web(p.threadUrl)?out(p.threadUrl,tr("Main chat"),pn(p)):"",syncBit(p),ms(p.synced)?el("small","dim",tr("Last sync: {ago}",{ago:ago(ms(p.synced))})):""));
   body.push(alertBar(),bar(p,live));
   const xs=only?all.filter(x=>stepOf(x)===only):all,gs=groups(p),known=gs.map(g=>g.key),cards=look()==="cards",by=byStepOn()&&live.some(stepOf);
   const put=(t,k,f,off)=>{if(k.length)body.push(fold(t,k.length,off,...some(k,FEW,p.id+":"+t,f)))};
@@ -494,9 +494,16 @@ const ring=async(pid,ns)=>{
   await post("thread:"+p.id,[tr("[Feedback] project: {id}",{id:p.id}),...ns.map(n=>tr("Record: {id}",{id:"feedback/"+n.id})+"\n"+tr("Item: {id}",{id:n.item})+(n.decision?"\n"+tr("Decision: {id}",{id:n.decision}):"")+"\n"+tr("Comment: {text}",{text:n.text.slice(0,Math.floor(900/ns.length))}))].join("\n"))};
 /* Sync: one comment wakes every project’s chat, which checks its threads and writes back. A project has answered once it writes synced */
 let syncing=false;const SLOW=18e5,askedAt=()=>ms(F.find(n=>n.id==="sync")?.at),fresh2=p=>ms(p.synced)>=askedAt()-6e4;
-const sync=async()=>{if(syncing)return;syncing=true;foot();const at=Date.now();let tm=0;
-  try{await Promise.race([post("thread:sync",tr("[Sync] All projects: please check your own threads and write the latest progress into the panel. Read rules/index first, then follow “Sync” in rules/current.")),new Promise((_,no)=>{tm=setTimeout(()=>no({code:"timeout"}),1e5)})]);await db.doc("feedback/sync").set({project:"*",kind:"sync",at});toast(tr("Asked every project to update. This can take a few minutes."))}
-  catch(e){toast(tr("Couldn’t sync: {why}",{why:WHY()[e?.code]||tr("It wasn’t sent")}))}clearTimeout(tm);syncing=false;foot()};
+const sync=async()=>{if(syncing)return;syncing=true;foot();const at=Date.now(),was=F.find(n=>n.id==="sync")?.at||0;let tm=0;
+  try{await db.doc("feedback/sync").set({project:"*",kind:"sync",at});await Promise.race([post("thread:sync",tr("[Sync] All projects: please check your own threads and write the latest progress into the panel. Read rules/index first, then follow “Sync” in rules/current.")),new Promise((_,no)=>{tm=setTimeout(()=>no({code:"timeout"}),1e5)})]);toast(tr("Asked every project to update. This can take a few minutes."))}
+  catch(e){db?.doc("feedback/sync").set({project:"*",kind:"sync",at:was}).catch(()=>{});toast(tr("Couldn’t sync: {why}",{why:WHY()[e?.code]||tr("It wasn’t sent")}))}clearTimeout(tm);syncing=false;foot()};
+/* Sync a single project: write a record that belongs to it, then wake it. It writes synced and marks the record done */
+const calling=new Set(),oneOf=p=>F.find(n=>n.id==="sync-"+p.id),asking=p=>{const n=oneOf(p);return!!n&&n.state!=="done"&&ms(p.synced)<ms(n.at)-5e3?ms(n.at):0};
+const syncOne=async p=>{if(calling.has(p.id))return;calling.add(p.id);draw();const id="sync-"+p.id,at=Date.now();let tm=0;
+  try{await db.doc("feedback/"+id).set({project:p.id,kind:"sync",at,state:""});await Promise.race([post("thread:"+p.id,tr("[Sync this one] project: {pid}\nRecord: feedback/{id}\nOther projects can ignore this. Read rules/index first, then follow “Sync” in rules/current.",{pid:p.id,id})),new Promise((_,no)=>{tm=setTimeout(()=>no({code:"timeout"}),1e5)})]);toast(tr("Asked {name} to update. This can take a few minutes.",{name:pn(p)}))}
+  catch(e){db?.doc("feedback/"+id).update({state:"done"}).catch(()=>{});toast(tr("Couldn’t sync: {why}",{why:WHY()[e?.code]||tr("It wasn’t sent")}))}clearTimeout(tm);calling.delete(p.id);draw()};
+const syncBit=(p,small)=>{const at=asking(p),on=calling.has(p.id),wait1=at&&Date.now()-at<SLOW,t=on?tr("Sending…"):wait1?tr("Syncing…"):at?tr("No answer, try again"):tr("Sync this project");
+  const b=key(btn("bin one"+(on||wait1?" busy":""),e=>{e.stopPropagation();syncOne(p)},sv("","M15.6 8.2A6 6 0 0 0 4.9 6.6M4.4 11.8a6 6 0 0 0 10.7 1.6M4.6 3.4v3.4H8M15.4 16.6v-3.4H12"),el("span","",t)),(small?"s1-":"s2-")+p.id);b.disabled=on||!cm||!db||!!at&&Date.now()-at<3e5;b.title=t+(ms(p.synced)?"\n"+tr("Last sync: {ago}",{ago:ago(ms(p.synced))}):"");if(small)b.ariaLabel=t+" "+pn(p);return b};
 /* Several clicks in a row: each is saved at once, then projects are woken in turn; what piled up for one project goes out together */
 const queue=new Map(),busy=new Set();let pumping=false;
 const pump=async()=>{if(pumping)return;pumping=true;
